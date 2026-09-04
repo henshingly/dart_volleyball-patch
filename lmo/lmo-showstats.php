@@ -61,7 +61,7 @@ if ($file!="") {
     $platz0 = array("");
     $platz0 = array_pad($array, $anzteams+1, "");
     for ($x = 0; $x < $anzteams; $x++) {
-      if (isLeagueVB() == true) {
+      if (isLeagueVB() == TRUE) {
         $platz0[getTeamNumber($tab0[$x])] = $x+1;
       } else {
         $platz0[intval(substr($tab0[$x], 34))] = $x+1;

@@ -22,6 +22,11 @@
 $addm = $_SERVER['PHP_SELF'] . '?file=' . $file . '&amp;action=';
 if ($file != '') {
     require(PATH_TO_LMO . '/lmo-openfile.php');
+    // lmo-openfile.php kann $file bei ungueltiger/nicht vorhandener Liga
+    // auf '' zuruecksetzen. Da diese if-Bedingung bereits VOR dem require()
+    // ausgewertet wurde, muss hier erneut geprueft werden, sonst liefe der
+    // Code unten mit undefinierten Variablen ($anzst, $st, ...) weiter.
+    if ($file != '') {
     if (empty($_GET['endtab'])) {
         $endtab = $anzst;
         $ste = $st;
@@ -46,6 +51,7 @@ if ($file != '') {
             case '6': $action = 'cal';break;
             case '7': $action=  'spieler';break;
         }
+    }
     }
 }
 

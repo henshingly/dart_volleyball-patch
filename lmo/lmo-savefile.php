@@ -190,7 +190,7 @@ if (($_SESSION['lmouserok']==2)||($_SESSION['lmouserok']==1)) {
             fputs($datei,"TA".$j."=".$teama[$i-1][$j-1]."\n");
             fputs($datei,"TB".$j."=".$teamb[$i-1][$j-1]."\n");
             if ($lmtype==0) {
-              if (isLeagueVB() == true) {
+              if (isLeagueVB() == TRUE) {
                 calcFileResultsVB($mnote[$i-1][$j-1], $goala[$i-1][$j-1], $goalb[$i-1][$j-1], $msieg[$i-1][$j-1]);
               }
               if ($goala[$i-1][$j-1]=="_") {
@@ -236,7 +236,7 @@ if (($_SESSION['lmouserok']==2)||($_SESSION['lmouserok']==1)) {
             }
             else {
               for ($n=1; $n<=$modus[$i-1]; $n++) {
-                if (isLeagueVB() == true) { // Volleyball
+                if (isLeagueVB() == TRUE) { // Volleyball
                   calcFileResultsVB($mnote[$i-1][$j-1][$n-1], $goala[$i-1][$j-1][$n-1], $goalb[$i-1][$j-1][$n-1], $mspez[$i-1][$j-1][$n-1]);
                 }
                 if ($goala[$i-1][$j-1][$n-1]=="_") {

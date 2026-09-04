@@ -112,7 +112,7 @@ foreach($datsort as $key => $val) {
     <td align="left"><?php echo applyFactor($goala[$st - 1][$i], $goalfaktor); ?></td>
 <?php
         }
-        if (isLeagueVB() == true) {
+        if (isLeagueVB() == TRUE) {
             $pplus = '';
             $pminus = '';
             $splus = '';

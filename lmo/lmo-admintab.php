@@ -39,7 +39,7 @@ if ($file != "") {
   $platz0 = array("");
   $platz0 = array_pad($array, $anzteams+1, "");
   for ($x = 0; $x < $anzteams; $x++) {
-    if (isLeagueVB() == true) {
+    if (isLeagueVB() == TRUE) {
       $x3 = getTeamNumber($tab2[$x]);
     } else {
       $x3 = intval(substr($tab2[$x], 34));
@@ -127,7 +127,7 @@ if ($file != "") {
           </tr><?php
   $j = 1;
   for ($x = 1; $x <= $anzteams; $x++) {
-    if (isLeagueVB() == true) {
+    if (isLeagueVB() == TRUE) {
       $i = getTeamNumber($tab2[$x-1]);
     } else {
       $i = intval(substr($tab2[$x-1], 34));
