@@ -460,7 +460,7 @@ if ($einzutoretab == 1) {
   </tr>
 </table>
 <?php
-if (isLeagueVB() == TRUE) {
+if (isLeagueVB() == true) {
     $vb_query = $_GET;
     $vb_current_mode = getTableModeVB();
     $vb_mode_labels = array('short' => $text[2003], 'medium' => $text[2004], 'long' => $text[2005]);
