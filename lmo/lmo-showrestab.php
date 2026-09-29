@@ -48,7 +48,7 @@ if (isset($file) && $file != "") {
     $platz1 = array("");
     $platz1 = array_pad($array, $anzteams+1, "");
     for ($x = 0; $x < $anzteams; $x++) {
-      if (isLeagueVB() == true || $ligaType == 'dart') {
+      if (isLeagueVB() == TRUE || $ligaType == 'dart') {
         $platz1[getTeamNumber($tab0[$x])] = $x+1;
       } else {
         $platz1[intval(substr($tab0[$x], 34))] = $x+1;
@@ -63,7 +63,7 @@ if (isset($file) && $file != "") {
     $hplatz = array("");
     $hplatz = array_pad($array, $anzteams+1, "");
     for ($x = 0; $x < $anzteams; $x++) {
-      if (isLeagueVB() == true || $ligaType == 'dart') {
+      if (isLeagueVB() == TRUE || $ligaType == 'dart') {
         $hplatz[getTeamNumber($tab0[$x])] = $x+1;
       } else {
         $hplatz[intval(substr($tab0[$x], 34))] = $x+1;
@@ -83,7 +83,7 @@ if (isset($file) && $file != "") {
     $aplatz = array("");
     $aplatz = array_pad($array, $anzteams+1, "");
     for ($x = 0; $x < $anzteams; $x++) {
-      if (isLeagueVB() == true || $ligaType == 'dart') {
+      if (isLeagueVB() == TRUE || $ligaType == 'dart') {
         $aplatz[getTeamNumber($tab0[$x])] = $x+1;
       } else {
         $aplatz[intval(substr($tab0[$x], 34))] = $x+1;
@@ -105,7 +105,7 @@ if (isset($file) && $file != "") {
   $platz0 = array("");
   $platz0 = array_pad($array, $anzteams+1, "");
   for ($x = 0; $x < $anzteams; $x++) {
-    if (isLeagueVB() == true || $ligaType == 'dart') {
+    if (isLeagueVB() == TRUE || $ligaType == 'dart') {
       $platz0[getTeamNumber($tab0[$x])] = $x+1;
     } else {
       $platz0[intval(substr($tab0[$x], 34))] = $x+1;

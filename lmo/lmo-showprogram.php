@@ -95,7 +95,7 @@ if ($file != '') {
           <td align="center" style="width:8px;">:</td>
           <td align="left"><?php echo applyFactor($goalb[$j][$i], $goalfaktor); ?></td>
 <?php
-                    if (isLeagueVB() == true) {
+                    if (isLeagueVB() == TRUE) {
                         getPointsFromCommentVB($mnote[$j][$i], $pointplus, $pointminus, $setplus, $setminus, $error);
 ?>
           <td style="width:0px;">&nbsp;</td>

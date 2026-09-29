@@ -25,7 +25,7 @@ if ($file != '') {
     if ($spez == 1) {
         $breite = $breite + 2;
     }
-    if (isLeagueVB() == true) {
+    if (isLeagueVB() == TRUE) {
         $breite = $breite + 1;
     }
     if ($datm == 1) {
@@ -152,7 +152,7 @@ if ($file != '') {
           <td class="nobr" align="center" width="8">:</td>
           <td class="nobr" align="left"><?php echo applyFactor($goalb[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
-                        if (isLeagueVB() == true) {
+                        if (isLeagueVB() == TRUE) {
                             $pplus = '';
                             $pminus = '';
                             $splus = '';
@@ -273,7 +273,7 @@ if ($file != '') {
             <td class="nobr" align="center" width="8">:</td>
                 <td class="nobr" align="left"><?php echo applyFactor($goalb[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
-                        if (isLeagueVB() == true) {
+                        if (isLeagueVB() == TRUE) {
                             $pplus = '';
                             $pminus = '';
                             $splus = '';
@@ -393,7 +393,7 @@ if ($file != '') {
           <td class="nobr" align="center" width="8">:</td>
           <td class="nobr" align="left"><?php echo applyFactor($goalb[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
-                        if (isLeagueVB() == true) {
+                        if (isLeagueVB() == TRUE) {
                             $pplus = '';
                             $pminus = '';
                             $splus = '';

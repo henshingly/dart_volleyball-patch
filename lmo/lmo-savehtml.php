@@ -182,7 +182,7 @@ if ($lmtype == 0 && $st > 0) {
 <?php
     for ($i1 = 0; $i1 < $anzteams; $i1 ++) {
       $platz = $i1 + 1;
-      if (isLeagueVB() == true) {
+      if (isLeagueVB() == TRUE) {
         $i4 = getTeamNumber($table1[$i1]);
       } else {
         $i4 = (int)substr($table1[$i1], 35, 7);
