@@ -53,6 +53,8 @@ if ($lmtype == 0) {
 }
 $actual = $st;
 $datumanz = $actual - 1;
+$newtitel = $titel;
+setOptionsVB($newtitel);
 if ($lmtype == 0 && $st > 0) {
   isset($tab0) ? $table1 = $tab0 : $table1 = $tab1;
   if (isset($table1)) {
@@ -63,7 +65,7 @@ if ($lmtype == 0 && $st > 0) {
         "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-  <title><?php echo $titel;?></title>
+  <title><?php echo $newtitel;?></title>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
   <style type="text/css">
     body {background:#fff; color:#000; font:10pt sans-serif;}
@@ -80,7 +82,7 @@ if ($lmtype == 0 && $st > 0) {
 </head>
 <body>
   <script type="text/javascript">document.write('<small><a href="#" onClick="history.back();return false;"><?php echo $text[562];?><\/a><\/small>');</script>
-  <h1><?php echo $titel;?></h1><?php
+  <h1><?php echo $newtitel;?></h1><?php
     $z = array_filter($teama[$st - 1], "filterZero");
     if (!empty($z)) {?>
 
