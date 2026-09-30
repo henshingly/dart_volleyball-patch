@@ -141,6 +141,20 @@ if ($lmtype == 0 && $st > 0) {
       <td align="center" width="8">:</td>
       <td align="left"><?php echo $heimsaetze;?></td><?php
             }
+          }
+          if (isLeagueVB() == TRUE) {
+            $pplus = '';
+            $pminus = '';
+            $splus = '';
+            $sminus = '';
+            getPointsFromCommentVB($mnote[$actual - 1][$i1], $pplus, $pminus, $splus, $sminus, $error);
+            $vbinfo = getResultStringVB($mnote[$actual - 1][$i1]);
+            if (strlen($vbinfo) > 7) { //show ballpoint sums
+              $vbinfo = '&nbsp' . $pplus . ':' . $pminus . '&nbsp(' . $vbinfo . ')';
+            } else {
+              $vbinfo = '&nbsp(' . $vbinfo . ')';
+            }
+            echo '<td align="left" nowrap="nowrap">' . $vbinfo . "</td>\n";
           }?>
 
     </tr><?php
@@ -294,6 +308,20 @@ if ($lmtype == 0 && $st > 0) {
       <td align="left"><?php echo $heimsaetze;?></td>
 <?php
               }
+            }
+            if (isLeagueVB() == TRUE) {
+              $pplus = '';
+              $pminus = '';
+              $splus = '';
+              $sminus = '';
+              getPointsFromCommentVB($mnote[$actual][$i1], $pplus, $pminus, $splus, $sminus, $error);
+              $vbinfo = getResultStringVB($mnote[$actual][$i1]);
+              if (strlen($vbinfo) > 7) { //show ballpoint sums
+                $vbinfo = '&nbsp' . $pplus . ':' . $pminus . '&nbsp(' . $vbinfo . ')';
+              } else {
+                $vbinfo = '&nbsp(' . $vbinfo . ')';
+              }
+              echo '<td align="left" nowrap="nowrap">' . $vbinfo . "</td>\n";
             }?>
 
     </tr>
