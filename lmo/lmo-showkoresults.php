@@ -217,6 +217,20 @@ if ($file != '') {
           <td class="nobr" align="center" width="8">:</td>
           <td class="nobr" align="left"><?php echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
+                        if (isLeagueVB() == TRUE) {
+                            $pplus = '';
+                            $pminus = '';
+                            $splus = '';
+                            $sminus = '';
+                            getPointsFromCommentVB($mnote[$st - 1][$i][$n], $pplus, $pminus, $splus, $sminus, $error);
+                            $vbinfo = getResultStringVB($mnote[$st - 1][$i][$n]);
+                            if (strlen($vbinfo) > 7) { //show ballpoint sums
+                                $vbinfo = '&nbsp' . $pplus . ':' . $pminus . '&nbsp(' . $vbinfo . ')';
+                            } else {
+                                $vbinfo = '&nbsp(' . $vbinfo . ')';
+                            }
+                            echo '    <td align="left" nowrap="nowrap">' . $vbinfo . "</td>\n";
+                        }
                     }
                 }
                 if ($playoffmode == 3) { // Modus 2-3-2
@@ -337,6 +351,20 @@ if ($file != '') {
           <td class="nobr" align="center" width="8">:</td>
           <td class="nobr" align="left"><?php echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
+                        if (isLeagueVB() == TRUE) {
+                            $pplus = '';
+                            $pminus = '';
+                            $splus = '';
+                            $sminus = '';
+                            getPointsFromCommentVB($mnote[$st - 1][$i][$n], $pplus, $pminus, $splus, $sminus, $error);
+                            $vbinfo = getResultStringVB($mnote[$st - 1][$i][$n]);
+                            if (strlen($vbinfo) > 7) { //show ballpoint sums
+                                $vbinfo = '&nbsp' . $pplus . ':' . $pminus . '&nbsp(' . $vbinfo . ')';
+                            } else {
+                                $vbinfo = '&nbsp(' . $vbinfo . ')';
+                            }
+                            echo '    <td align="left" nowrap="nowrap">' . $vbinfo . "</td>\n";
+                        }
                     }
                 }
                 if ($playoffmode < 1) { // now Modus = everything else ($playoffmode == 0; and KO-League without $playoffmode Option like old Champions-League Finalrounds)
@@ -457,6 +485,20 @@ if ($file != '') {
           <td class="nobr" align="center" width="8">:</td>
           <td class="nobr" align="left"><?php echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor); ?></td>
 <?php
+                        if (isLeagueVB() == TRUE) {
+                            $pplus = '';
+                            $pminus = '';
+                            $splus = '';
+                            $sminus = '';
+                            getPointsFromCommentVB($mnote[$st - 1][$i][$n], $pplus, $pminus, $splus, $sminus, $error);
+                            $vbinfo = getResultStringVB($mnote[$st - 1][$i][$n]);
+                            if (strlen($vbinfo) > 7) { //show ballpoint sums
+                                $vbinfo = '&nbsp' . $pplus . ':' . $pminus . '&nbsp(' . $vbinfo . ')';
+                            } else {
+                                $vbinfo = '&nbsp(' . $vbinfo . ')';
+                            }
+                            echo '    <td align="left" nowrap="nowrap">' . $vbinfo . "</td>\n";
+                        }
                     }
                 }
 ?>
