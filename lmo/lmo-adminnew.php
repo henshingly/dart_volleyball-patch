@@ -269,19 +269,6 @@ if ($newpage == 0) {?>
                 </tr>
                 <tr>
                   <td width="20">&nbsp;</td>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[1001] ?>"><?php echo $text[1000]; ?></acronym></td>
-                  <td class="nobr" align="left"><acronym title="<?php echo $text[1001] ?>">
-                    <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit()">
-                          <option value="sonstiges"<?php if ($xligaType == 'sonstiges') echo ' selected'; ?>><?php echo $text[1002]?></option>
-                          <option value="dart"<?php if ($xligaType == 'dart') echo ' selected'; ?>><?php echo $text[1003]?></option>
-                          <option value="handball"<?php if ($xligaType == 'handball') echo ' selected'; ?>><?php echo $text[1004]?></option>
-                          <option value="fussball"<?php if ($xligaType == 'fussball') echo ' selected'; ?>><?php echo $text[1005]?></option>
-                          <option value="eishockey"<?php if ($xligaType == 'eishockey') echo ' selected'; ?>><?php echo $text[1006]?></option>
-                          <option value="volleyball"<?php if ($xligaType == 'volleyball') echo ' selected'; ?>><?php echo $text[2000]?></option>
-                    </select></acronym></td>
-                </tr>
-                <tr>
-                  <td width="20">&nbsp;</td>
                   <td class="nobr" align="right"><acronym title="<?php echo $text[175]; ?>"><?php echo $text[174]; ?></acronym></td>
                   <td class="nobr" align="left"><acronym title="<?php echo  $text[175] ?>">
                     <select class="lmo-formular-input" name="xtype" onChange="dolmoedit()">
