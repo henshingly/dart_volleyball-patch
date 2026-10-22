@@ -224,7 +224,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
             $y = 2;
         }
     } ?>
-    <td class="<?php echo $lmo_tabelle_class; ?>"><img src='<?php echo URL_TO_IMGDIR . '/lmo-tab' . $y . '.gif'; ?>' width="9" height="9" border="0" alt=""></td>
+    <td class="<?php echo $lmo_tabelle_class; ?>"><img src='<?php echo URL_TO_IMGDIR . '/lmo-tab' . $y . '.svg'; ?>' width="9" height="9" border="0" alt=""></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php echo HTML_smallTeamIcon($file, $teams[$i], ' alt=""'); ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="left"><?php
     echo $dummy . $teams[$i] . $dumm2;
