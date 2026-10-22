@@ -98,31 +98,31 @@ if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>
 <?php
 // Bälle-Sektion (nur bei "vollständig", steht vor den Sätzen)
-if (isLeagueVB() == true && getTableModeVB() == 'long'): ?>
+if (isLeagueVB() == true && getTableModeVB() == 'long') { ?>
     <th width="2" colspan="3" style="text-align:center"><?php echo $text[2020]?></th>
     <th width="2">Quot.</th>
     <th width="2">&nbsp;</th>
-<?php endif; ?>
+<?php } ?>
     <th style="text-align:center" colspan="3"><?php echo $text[38]; ?></th>
 <?php
-if (!(isLeagueVB() == true && getTableModeVB() != 'long')): ?>
+if (!(isLeagueVB() == true && getTableModeVB() != 'long')) { ?>
     <th style="text-align:right"><?php
-$tabhead = $text[39];
-if (isLeagueVB() == true && getTableModeVB() == 'long') {
-    if ($vb_tab_old == false) {
-        $tabhead = $text[2025];
+    $tabhead = $text[39];
+    if (isLeagueVB() == true && getTableModeVB() == 'long') {
+        if ($vb_tab_old == false) {
+            $tabhead = $text[2025];
+        }
     }
+    echo $tabhead; ?></th>
+<?php
 }
-echo $tabhead; ?></th>
-<?php
-endif; ?>
-<?php
-if ($ligaType == 'dart'): ?>
+if ($ligaType == 'dart') { ?>
     <th width="2">&nbsp;</th>
     <th style="text-align:center" width="2" colspan="3"><?php echo $text['dart'][7]?></th>
     <th width="2">&nbsp;</th>
     <th width="2"><?php echo $text[39]?></th>
-<?php endif;
+<?php
+}
 //Volleyball
 if ($tabpkt == 1) { ?>
     <th style="width:2px;">&nbsp;</th>
@@ -229,7 +229,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
     <td class="<?php echo $lmo_tabelle_class; ?>" align="left"><?php
     echo $dummy . $teams[$i] . $dumm2;
     if (($teamu[$i] != '') && ($urlt == 1)) { ?>
-        <a href="<?php echo $teamu[$i]; ?>" target="_blank"><img border="0" title="<?php echo $text[46]; ?>" width="11" src="<?php echo URL_TO_IMGDIR . '/url.png'; ?>" alt="<?php echo $text[564]?>"></a><?php
+        <a href="<?php echo $teamu[$i]; ?>" target="_blank"><img border="0" title="<?php echo $text[46]; ?>" width="11" src="<?php echo URL_TO_IMGDIR . '/url.svg'; ?>" alt="<?php echo $text[564]?>"></a><?php
     } ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
     <td class="<?php echo $lmo_tabelle_class; ?>"><?php
@@ -330,11 +330,16 @@ for ($x = 1; $x <= $anzteams; $x++) {
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
 <?php
     // Bälle-Werte (nur bei "vollständig", stehen vor den Sätzen)
+    // Fix: Reihenfolge der Zellen muss zur Kopfzeile passen - "Bälle"
+    // (colspan=3) steht ueber Ballpunkte/":"Ballpunkte-gegen, "Quot." (1
+    // Spalte) steht ueber dem Ballquotienten. Bisher stand der Quotient
+    // an erster Stelle und ist dadurch unter die "Bälle"-Ueberschrift
+    // gerutscht, waehrend die Ballpunkte-gegen-Zahl unter "Quot." stand.
     if (isLeagueVB() == true && getTableModeVB() == 'long') { ?>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy.formatRatioVB($vb_pointratio[$i]).$dumm2; ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy.$vb_ppoints[$i].$dumm2; ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>"><?php echo $dummy; ?>:<?php echo $dumm2; ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="left"><?php echo $dummy.$vb_mpoints[$i].$dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy.formatRatioVB($vb_pointratio[$i]).$dumm2; ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" width="2">&nbsp;</td>
 <?php
     }
@@ -460,7 +465,7 @@ if ($einzutoretab == 1) {
   </tr>
 </table>
 <?php
-if (isLeagueVB() == TRUE) {
+if (isLeagueVB() == true) {
     $vb_query = $_GET;
     $vb_current_mode = getTableModeVB();
     $vb_mode_labels = array('short' => $text[2003], 'medium' => $text[2004], 'long' => $text[2005]);

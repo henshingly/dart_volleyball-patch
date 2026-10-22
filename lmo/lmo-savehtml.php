@@ -142,7 +142,7 @@ if ($lmtype == 0 && $st > 0) {
       <td align="left"><?php echo $heimsaetze;?></td><?php
             }
           }
-          if (isLeagueVB() == TRUE) {
+          if (isLeagueVB() == true) {
             $pplus = '';
             $pminus = '';
             $splus = '';
@@ -184,13 +184,43 @@ if ($lmtype == 0 && $st > 0) {
     <tr>
       <th colspan=3>&nbsp;</th>
       <th><?php echo $text[33];?></th>
+<?php
+    if (isLeagueVB() == true) { ?>
+      <th><?php echo $text[34]; ?></th>
+      <th><?php echo $text[36]; ?></th>
+<?php
+    }
+    if (isLeagueVB() == true) {
+        if ($vb_tab_mid == true) {
+            echo "      <th width='2'>&nbsp;</th><th align='right'>3P</th><th align='right'>2P</th><th align='right'>1P</th><th align='right'>0P</th>\n";
+        } elseif ($vb_tab_max == true) {
+            echo "      <th width='2'>&nbsp;</th><th align='right'>3:0</th><th align='right'>3:1</th><th align='right'>3:2</th><th align='right'>2:3</th><th align='right'>1:3</th><th align='right'>0:3</th>\n";
+        }
+    }
+?>
       <th colspan=2><?php echo $namepkt;?></th>
+<?php
+    if (isLeagueVB() == true && getTableModeVB() == 'long') { ?>
+      <th width="2" colspan="3" style="text-align:center"><?php echo $text[2020]; ?></th>
+      <th width="2">Quot.</th>
+      <th width="2">&nbsp;</th>
+<?php
+    } ?>
       <th><?php echo $nametor;?>&nbsp;</th>
-      <th align="right" >&nbsp;&nbsp;<?php echo $text[39];?></th>
+<?php
+    if (!(isLeagueVB() == true && getTableModeVB() != 'long')) { ?>
+      <th align="right" >&nbsp;&nbsp;<?php
+        $tabhead = $text[39];
+        if (isLeagueVB() == true && getTableModeVB() == 'long' && $vb_tab_old == false) {
+            $tabhead = $text[2025];
+        }
+        echo $tabhead;
+      ?></th>
+<?php
+    } ?>
 <?php
     if ($ligaType == "dart") { ?>
-      <th>&nbsp;</th>
-      <th align="left">&nbsp;<?php echo $text['dart'][3]?>&nbsp;</th>
+      <th align="left">&nbsp;<?php echo $text['dart'][7]?>&nbsp;</th>
       <th align="right">&nbsp;&nbsp;<?php echo $text[39];?></th>
 <?php
     }?>
@@ -198,7 +228,7 @@ if ($lmtype == 0 && $st > 0) {
 <?php
     for ($i1 = 0; $i1 < $anzteams; $i1 ++) {
       $platz = $i1 + 1;
-      if (isLeagueVB() == TRUE) {
+      if (isLeagueVB() == true || $ligaType == 'dart') {
         $i4 = getTeamNumber($table1[$i1]);
       } else {
         $i4 = (int)substr($table1[$i1], 35, 7);
@@ -222,6 +252,31 @@ if ($lmtype == 0 && $st > 0) {
       <td><?php echo HTML_icon($teamname, 'teams');?>&nbsp;</td>
       <td><?php echo $teamname;?>&nbsp;</td>
       <td align="right"><?php echo $spieleteam;?>&nbsp;</td>
+<?php
+      if (isLeagueVB() == true) { ?>
+      <td align="right"><?php echo $siege[$i4];?>&nbsp;</td>
+      <td align="right"><?php echo $nieder[$i4];?>&nbsp;</td>
+<?php
+      }
+      // Feature: Volleyball-Sätze-Aufschlüsselung
+      if (isLeagueVB() == true) {
+          if ($vb_tab_mid == true) {
+              echo "      <td width='2'>&nbsp;</td>\n";
+              echo "      <td align='right'>" . ($vb_set30[$i4] + $vb_set31[$i4]) . "</td>\n";
+              echo "      <td align='right'>" . $vb_set32[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set23[$i4] . "</td>\n";
+              echo "      <td align='right'>" . ($vb_set03[$i4] + $vb_set13[$i4]) . "</td>\n";
+          } elseif ($vb_tab_max == true) {
+              echo "      <td width='2'>&nbsp;</td>\n";
+              echo "      <td align='right'>" . $vb_set30[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set31[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set32[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set23[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set13[$i4] . "</td>\n";
+              echo "      <td align='right'>" . $vb_set03[$i4] . "</td>\n";
+          }
+      }
+?>
       <td align="right"><?php echo $pluspunkte;
       if ($minus == 2) {?>:</td>
       <td align="left"><?php echo $minuspunkte;?>&nbsp;</td>
@@ -230,8 +285,26 @@ if ($lmtype == 0 && $st > 0) {
       <td align="left">&nbsp;</td><?php
       }
 ?>
+<?php
+      if (isLeagueVB() == true && getTableModeVB() == 'long') { ?>
+      <td align="right"><?php echo $vb_ppoints[$i4];?></td>
+      <td>:</td>
+      <td align="left"><?php echo $vb_mpoints[$i4];?></td>
+      <td align="right"><?php echo formatRatioVB($vb_pointratio[$i4]);?></td>
+      <td width="2">&nbsp;</td>
+<?php
+      } ?>
       <td align="right"><?php echo "$plustore:$minustore";?>&nbsp;</td>
+<?php
+      if (!(isLeagueVB() == true && getTableModeVB() != 'long')) {
+          if (isLeagueVB() == true && getTableModeVB() == 'long') { ?>
+      <td align="right">&nbsp;&nbsp;<?php echo formatRatioVB($vb_setratio[$i4]);?></td>
+<?php
+          } else { ?>
       <td align="right">&nbsp;&nbsp;<?php echo $torverhaeltnis;?></td>
+<?php
+          }
+      } ?>
 <?php
       if ($ligaType == "dart") { ?>
       <td align="right"><?php echo "$plussaetze:$minussaetze";?>&nbsp;</td>
@@ -309,7 +382,7 @@ if ($lmtype == 0 && $st > 0) {
 <?php
               }
             }
-            if (isLeagueVB() == TRUE) {
+            if (isLeagueVB() == true) {
               $pplus = '';
               $pminus = '';
               $splus = '';

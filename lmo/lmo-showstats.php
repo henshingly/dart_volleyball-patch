@@ -61,7 +61,7 @@ if ($file!="") {
     $platz0 = array("");
     $platz0 = array_pad($array, $anzteams+1, "");
     for ($x = 0; $x < $anzteams; $x++) {
-      if (isLeagueVB() == TRUE) {
+      if (isLeagueVB() == true) {
         $platz0[getTeamNumber($tab0[$x])] = $x+1;
       } else {
         $platz0[intval(substr($tab0[$x], 34))] = $x+1;
@@ -339,7 +339,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
     <td align="center">
       <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
         <tr>
-          <th colspan="4" align="center"><?php echo $text[63]?> </th>
+          <th colspan="4" style="text-align:center"><?php echo $text[63]?> </th>
         </tr>
         <tr>
           <td align="right"><?php echo $text[516]; ?></td>
@@ -360,7 +360,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
         </tr><?php
     }?>
         <tr>
-          <th colspan="4" align="center"><?php echo $text[38]?> </th>
+          <th colspan="4" style="text-align:center"><?php echo $text[38]?> </th>
         </tr>
         <tr>
           <td align="right"><?php echo $text[516]?> </td>
@@ -376,7 +376,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
         </tr><?php
     if ($hheimsiegtor>0) {?>
         <tr>
-          <th colspan="4" align="center"><?php echo $text[4013]?></th>
+          <th colspan="4" style="text-align:center"><?php echo $text[4013]?></th>
         </tr><tr>
           <td align="right"><?php echo $hheimsieg?> - </td>
           <td align="left"><?php echo $hgastsieg?></td>
@@ -399,7 +399,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
     }
     if ($agastsiegtor>0) {?>
         <tr>
-          <th colspan="4" align="center"><?php echo $text[4017]?></th>
+          <th colspan="4" style="text-align:center"><?php echo $text[4017]?></th>
         </tr>
         <tr>
           <td align="right"><?php echo $aheimsieg?> - </td>
@@ -423,7 +423,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
     }
     if ($spieltagflag4>0) {?>
         <tr>
-          <th colspan="4" align="center"><?php echo $text[4018]?> <?php echo $text[38]?></th>
+          <th colspan="4" style="text-align:center"><?php echo $text[4018]?> <?php echo $text[38]?></th>
         </tr>
         <tr>
           <td align="right"><?php echo $htorreichm1?> - </td>
@@ -447,7 +447,7 @@ if ($ligaLoaded  and $show_stat1 > 0 and $show_stat1 <= $liga->teamCount()) {
     }
     if (isset($akt_gewonnen)) {?>
         <tr>
-          <th colspan="4" align="center"><?php echo $text[4027]?></th>
+          <th colspan="4" style="text-align:center"><?php echo $text[4027]?></th>
         </tr>
         <tr>
           <td colspan="4">

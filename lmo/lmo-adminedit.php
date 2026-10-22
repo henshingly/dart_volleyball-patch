@@ -428,16 +428,15 @@ if ($file != '') {
                   </th>
 <?php
     if ($goalfaktor > 0 && $goalfaktor != 1) { ?>
-                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 14 : $breite - 13; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {echo '(' . $text[553 + log10($goalfaktor)] . ')';}?></th>
+                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 14; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {echo '(' . $text[553 + log10($goalfaktor)] . ')';}?></th>
 <?php
     } else { ?>
-                  <th colspan="<?php echo $ligaType == 'dart' ? $breite - 14 : $breite - 13; ?>"><?php if ($ligaType == 'dart') echo $text['dart'][2] . '&nbsp;&nbsp;'; ?>&nbsp;</th>
+                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 14; ?>"><?php if ($ligaType == 'dart') echo $text['dart'][2] . '&nbsp;&nbsp;'; ?>&nbsp;</th>
 <?php
     }
     if ($ligaType == 'dart') {
         $DartLigaBreite = 5; ?>
-                  <th style="text-align:center" colspan="<?php echo $DartLigaBreite; ?>"> <?php echo $text['dart'][7]; ?></th>
-                  <th style="text-align:center" colspan="2"></th>
+                  <th style="text-align:center" class="nobr" colspan="<?php echo $DartLigaBreite; ?>"> <?php echo $text['dart'][7]; ?></th>
 <?php
         $breite += $DartLigaBreite;
     }

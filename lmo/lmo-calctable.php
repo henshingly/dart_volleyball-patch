@@ -95,8 +95,8 @@ if ($file != "") {
             $msaetze[$a] = $msaetze[$a]+(int)$satzb[$j][$i];
             if ($msieg[$j][$i] == 1) {
               $siege[$a] = $siege[$a]+1;
-              if (isLeagueVB() == TRUE) {
-                calcSetPointsVB(TRUE, TRUE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+              if (isLeagueVB() == true) {
+                calcSetPointsVB(true, true, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
               } else {
                 $punkte[$a] = $punkte[$a]+$p0s;
               }
@@ -116,8 +116,8 @@ if ($file != "") {
               }
             } elseif ($msieg[$j][$i] == 2) {
               $nieder[$a] = $nieder[$a]+1;
-              if (isLeagueVB() == TRUE) {
-                calcSetPointsVB(FALSE, TRUE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+              if (isLeagueVB() == true) {
+                calcSetPointsVB(false, true, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
               } else {
                 $punkte[$a] = $punkte[$a]+$p0n;
               }
@@ -138,8 +138,8 @@ if ($file != "") {
             } elseif ($msieg[$j][$i] == 0) {
               if ($goala[$j][$i] > $goalb[$j][$i]) {
                 $siege[$a] = $siege[$a]+1;
-                if (isLeagueVB() == TRUE) {
-                  calcSetPointsVB(TRUE, TRUE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+                if (isLeagueVB() == true) {
+                  calcSetPointsVB(true, true, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
                 } else {
                   $punkte[$a] = $punkte[$a]+$p0s;
                 }
@@ -159,8 +159,8 @@ if ($file != "") {
                 }
               } elseif ($goala[$j][$i] < $goalb[$j][$i]) {
                 $nieder[$a] = $nieder[$a]+1;
-                if (isLeagueVB() == TRUE) {
-                  calcSetPointsVB(FALSE, TRUE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+                if (isLeagueVB() == true) {
+                  calcSetPointsVB(false, true, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
                 } else {
                   $punkte[$a] = $punkte[$a]+$p0n;
                 }
@@ -198,8 +198,8 @@ if ($file != "") {
             $msaetze[$a] = (int)$msaetze[$a]+(int)$satza[$j][$i];
             if ($msieg[$j][$i] == 2) {
               $siege[$a] = $siege[$a]+1;
-              if (isLeagueVB() == TRUE) {
-                calcSetPointsVB(TRUE, FALSE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+              if (isLeagueVB() == true) {
+                calcSetPointsVB(true, false, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
               } else {
                 $punkte[$a] = $punkte[$a]+$p0s;
               }
@@ -219,8 +219,8 @@ if ($file != "") {
               }
             } elseif ($msieg[$j][$i] == 1) {
               $nieder[$a] = $nieder[$a]+1;
-              if (isLeagueVB() == TRUE) {
-                calcSetPointsVB(FALSE, FALSE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+              if (isLeagueVB() == true) {
+                calcSetPointsVB(false, false, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
               } else {
                 $punkte[$a] = $punkte[$a]+$p0n;
               }
@@ -241,8 +241,8 @@ if ($file != "") {
             } elseif ($msieg[$j][$i] == 0) {
               if ($goala[$j][$i] < $goalb[$j][$i]) {
                 $siege[$a] = $siege[$a]+1;
-                if (isLeagueVB() == TRUE) {
-                  calcSetPointsVB(TRUE, FALSE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+                if (isLeagueVB() == true) {
+                  calcSetPointsVB(true, false, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
                 } else {
                   $punkte[$a] = $punkte[$a]+$p0s;
                 }
@@ -262,8 +262,8 @@ if ($file != "") {
                 }
               } elseif ($goala[$j][$i] > $goalb[$j][$i]) {
                 $nieder[$a] = $nieder[$a]+1;
-                if (isLeagueVB() == TRUE) {
-                  calcSetPointsVB(FALSE, FALSE, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
+                if (isLeagueVB() == true) {
+                  calcSetPointsVB(false, false, $mnote[$j][$i], $goala[$j][$i], $goalb[$j][$i], $punkte, $vb_ppoints, $vb_mpoints, $a, $p0s, $p0u, $p0n, $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03);
                 } else {
                   $punkte[$a] = $punkte[$a]+$p0n;
                 }
@@ -311,8 +311,8 @@ if ($file != "") {
         $negativ[$a] = $negativ[$a]-$strafm[$a];
       }
     }                                             // Hack-Straftore
-    if (($kegel == 0) || (isLeagueVB() == TRUE) || ($ligaType == "dart")) {
-      if (isLeagueVB() == TRUE) {
+    if (($kegel == 0) || (isLeagueVB() == true) || ($ligaType == "dart")) {
+      if (isLeagueVB() == true) {
         $vb_pointratio[$a] = calcRatioVB($vb_ppoints[$a], $vb_mpoints[$a]);
         $vb_setratio[$a]   = calcRatioVB($etore[$a],  $atore[$a]);
         array_push($tab0, (50000000+$punkte[$a]).(50000000-$negativ[$a]).(50000000+$siege[$a]).(50000000+$vb_setratio[$a]).(50000000+$vb_pointratio[$a]).(50000000+$a));

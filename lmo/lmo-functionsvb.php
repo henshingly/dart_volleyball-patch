@@ -32,10 +32,10 @@
 define ("VB_MAX_RATIO", 9999999);
 define ("VB_FACTOR", 10000);
 $vb_version = "<acronym title='Volleyball Patch sponsored by VV Berlin updated by Henshingly - Version 1.02'>vb1.01</acronym>";
-$vb_roundInfo  = FALSE;
-$vb_tab_old    = FALSE;
-$vb_tab_mid    = FALSE;
-$vb_tab_max    = FALSE;
+$vb_roundInfo  = false;
+$vb_tab_old    = false;
+$vb_tab_mid    = false;
+$vb_tab_max    = false;
 $vb_setratio   = array();
 $vb_pointratio = array();
 $vb_set30      = array();
@@ -67,23 +67,23 @@ function isLeagueVB() {
 global $titel, $ligaType;
 if ((strpos($titel, getVolleyballNameVB()) > -1) || (isset($ligaType) && $ligaType == "volleyball"))
   {
-    return TRUE;
+    return true;
   } else {
-    return FALSE;
+    return false;
   }
 }
 
 function setTabWidthVB(&$gesamtbreite) {
   global $vb_tab_mid, $vb_tab_max;
-  if (isLeagueVB() == TRUE) {
+  if (isLeagueVB() == true) {
     $gesamtbreite += 2; // Volleyball
-    if ($vb_tab_mid == TRUE) {
-      $vb_tab_max = FALSE;
+    if ($vb_tab_mid == true) {
+      $vb_tab_max = false;
     }
-    if ($vb_tab_mid == TRUE) {
+    if ($vb_tab_mid == true) {
       $gesamtbreite += 5;
     } else {
-      if ($vb_tab_max == TRUE) {
+      if ($vb_tab_max == true) {
         $gesamtbreite += 7;
       }
     }
@@ -92,7 +92,7 @@ function setTabWidthVB(&$gesamtbreite) {
 
 function setOptionsVB (&$output_titel) {
   global $vb_roundInfo, $vb_tab_max, $vb_tab_mid, $vb_tab_old;
-  if (isLeagueVB() == TRUE) {
+  if (isLeagueVB() == true) {
     $vbposo = strpos($output_titel, " -O");
     $vbposs = strpos($output_titel, " -S");
     $vbposx = strpos($output_titel, " -X");
@@ -101,16 +101,16 @@ function setOptionsVB (&$output_titel) {
     $vb_tab_old = ($vbposo > -1);
     $vb_tab_max = ($vbposx > -1);
     $vb_tab_mid = ($vbposm > -1);
-    if ($vbposo === FALSE) {
+    if ($vbposo === false) {
       $vbposo = 999;
     }
-    if ($vbposs === FALSE) {
+    if ($vbposs === false) {
       $vbposs = 999;
     }
-    if ($vbposx === FALSE) {
+    if ($vbposx === false) {
       $vbposx = 999;
     }
-    if ($vbposm === FALSE) {
+    if ($vbposm === false) {
       $vbposm = 999;
     }
     $vbposmin = min($vbposs, $vbposx, $vbposm, $vbposo);
@@ -134,16 +134,16 @@ function applyTableModeVB() {
   if (isset($_SESSION['vb_tmode']) && in_array($_SESSION['vb_tmode'], $valid_modes, true)) {
     switch ($_SESSION['vb_tmode']) {
       case 'short':
-        $vb_tab_max = FALSE;
-        $vb_tab_mid = FALSE;
+        $vb_tab_max = false;
+        $vb_tab_mid = false;
         break;
       case 'medium':
-        $vb_tab_max = FALSE;
-        $vb_tab_mid = TRUE;
+        $vb_tab_max = false;
+        $vb_tab_mid = true;
         break;
       case 'long':
-        $vb_tab_max = TRUE;
-        $vb_tab_mid = FALSE;
+        $vb_tab_max = true;
+        $vb_tab_mid = false;
         break;
     }
   }
@@ -153,21 +153,21 @@ function applyTableModeVB() {
 // zur Anzeige des Selektors unterhalb der Tabelle.
 function getTableModeVB() {
   global $vb_tab_max, $vb_tab_mid;
-  if ($vb_tab_mid == TRUE) {
+  if ($vb_tab_mid == true) {
     return 'medium';
   }
-  if ($vb_tab_max == TRUE) {
+  if ($vb_tab_max == true) {
     return 'long';
   }
   return 'short';
 }
 
 function showVBExtendedTable() {
-  return (isLeagueVB() == TRUE) && (getTableModeVB() != 'short');
+  return (isLeagueVB() == true) && (getTableModeVB() != 'short');
 }
 
 function hideLossColumnVB() {
-  return (isLeagueVB() == TRUE) && (getTableModeVB() != 'long');
+  return false;
 }
 
 function insertArraysVB (&$array, $anzteams) {
@@ -175,7 +175,7 @@ function insertArraysVB (&$array, $anzteams) {
   $vb_setratio, $vb_pointratio,
   $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03;
 
-  if (isLeagueVB() == TRUE) {
+  if (isLeagueVB() == true) {
     $vb_ppoints = array_pad($array, $anzteams + 1, "0");
     $vb_mpoints = array_pad($array, $anzteams + 1, "0");
     $vb_setratio = array_pad($array, $anzteams + 1, "0");
@@ -190,13 +190,13 @@ function insertArraysVB (&$array, $anzteams) {
 }
 
 function calcFileResultsVB($mnote, &$goala, &$goalb, &$msieg) {
-  if (isLeagueVB() == TRUE) {
+  if (isLeagueVB() == true) {
     $pointplus  = 0;
     $pointminus = 0;
     $setplus    = 0;
     $setminus   = 0;
-    $error      = FALSE;
-    if (getPointsFromCommentVB($mnote, $pointplus, $pointminus, $setplus, $setminus, $error) == TRUE) {
+    $error      = false;
+    if (getPointsFromCommentVB($mnote, $pointplus, $pointminus, $setplus, $setminus, $error) == true) {
       if (($setplus+$setminus)>1) { //there must be a minimum of two result sets
         if ($goala == -1) {
           $goala = $setplus;
@@ -215,12 +215,12 @@ function calcFileResultsVB($mnote, &$goala, &$goalb, &$msieg) {
 // number of sets are not checked, also irregular set end
 function getResultStringVB($comment) {
   $apos = strpos($comment, "(");
-  if ($apos === FALSE) {
+  if ($apos === false) {
     return "";
   }
   $comment = substr($comment, $apos + 1);
   $apos = strpos($comment, ")");
-  if ($apos === FALSE) {
+  if ($apos === false) {
     return "";
   }
   $comment = substr($comment, 0, $apos);
@@ -237,7 +237,7 @@ function getLocationStringVB($comment) {
 function getSrTeamStringVB($comment) {
   $astring = substr($comment, 7, 255) . " ";
   $apos = strpos($astring, "(");
-  if ($apos !== FALSE) {
+  if ($apos !== false) {
     $astring = substr($astring, 0, $apos - 1)." ";
   }
   return substr($astring, 0, strpos($astring, " "));
@@ -246,10 +246,10 @@ function getSrTeamStringVB($comment) {
 function getPointsFromCommentVB($comment, &$pointplus, &$pointminus, &$setplus, &$setminus, &$error) {
   $results = getResultStringVB($comment);
   if ($results == "") {
-    return FALSE;
+    return false;
   }
   $results = explode(";", $results); //array [0] 25:10 [1] 10:25 etc
-  $error = FALSE;
+  $error = false;
   $pointplus  = 0;
   $pointminus = 0;
   $setplus    = 0;
@@ -260,7 +260,7 @@ function getPointsFromCommentVB($comment, &$pointplus, &$pointminus, &$setplus, 
     $result = explode($delimiters[0], $value);
     $i = 0;
     foreach ($result as $point) {
-      if (is_numeric($point) == TRUE) {
+      if (is_numeric($point) == true) {
         if ($i == 0) {
           $plus = $point;
         } elseif ($i == 1) {
@@ -269,7 +269,7 @@ function getPointsFromCommentVB($comment, &$pointplus, &$pointminus, &$setplus, 
       } else {
         $plus = 0;
         $minus = 0;
-        $error = TRUE;
+        $error = true;
       }
       $i = $i + 1;
     }
@@ -283,12 +283,12 @@ function getPointsFromCommentVB($comment, &$pointplus, &$pointminus, &$setplus, 
       }
     }
   }
-  return TRUE;
+  return true;
 }
 
 function formatRatioVB($ratio) {
   global $vb_tab_old;
-  if ($vb_tab_old == TRUE) {
+  if ($vb_tab_old == true) {
     return $ratio;
   } else {
     if ($ratio == VB_MAX_RATIO) {
@@ -302,7 +302,7 @@ function formatRatioVB($ratio) {
 
 function calcRatioVB($pos, $neg) {
   global $vb_tab_old;
-  if ($vb_tab_old == TRUE) {
+  if ($vb_tab_old == true) {
     $result = $pos - $neg;
   } else {
     $result = round (($pos / ($neg + 1 / 1000 / VB_FACTOR)) * VB_FACTOR);
@@ -318,16 +318,16 @@ function calcSetPointsVB($won, $norevert, $mnote, $satza, $satzb, &$punkte, &$vb
   $pointminus = 0;
   $setplus    = 0;
   $setminus   = 0;
-  $error      = FALSE;
+  $error      = false;
 
-  if (getPointsFromCommentVB($mnote, $pointplus, $pointminus, $setplus, $setminus, $error) == TRUE) {
+  if (getPointsFromCommentVB($mnote, $pointplus, $pointminus, $setplus, $setminus, $error) == true) {
     if (($satza == "") || ($satza == "_")) {
       $satza = $setplus;
     }
     if (($satzb == "") || ($satzb == "_")) {
       $satzb = $setminus;
     }
-    if ($norevert == TRUE) {
+    if ($norevert == true) {
       $vb_ppoints[$a] = $vb_ppoints[$a] + $pointplus;
       $vb_mpoints[$a] = $vb_mpoints[$a] + $pointminus;
     } else {
@@ -335,7 +335,7 @@ function calcSetPointsVB($won, $norevert, $mnote, $satza, $satzb, &$punkte, &$vb
       $vb_mpoints[$a] = $vb_mpoints[$a] + $pointplus;
     }
   }
-  if ($won == TRUE) {
+  if ($won == true) {
     if (abs($satza - $satzb) > 2) {
       $punkte[$a] = $punkte[$a] + $p0s;
       $vb_set30[$a] = $vb_set30[$a] + 1;

@@ -51,7 +51,7 @@ foreach($datsort as $key => $val) {
             if(is_numeric($mterm[$st - 1][$i])) {
                 $dt = new DateTime();
                 $dt->setTimeStamp($mterm[$st - 1][$i]);
-                $dum1 = $dt->format($datf);
+                $dum1 = strtr($dt->format($datf), $trans_lang);
             } else {
                 $dum1 = '';
             }?>
@@ -112,7 +112,7 @@ foreach($datsort as $key => $val) {
     <td align="left"><?php echo applyFactor($goala[$st - 1][$i], $goalfaktor); ?></td>
 <?php
         }
-        if (isLeagueVB() == TRUE) {
+        if (isLeagueVB() == true) {
             $pplus = '';
             $pminus = '';
             $splus = '';

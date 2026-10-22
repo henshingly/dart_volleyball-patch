@@ -61,7 +61,7 @@ if ($file != '') {
                         if(is_numeric($mterm[$j][$i])) {
                             $dt = new DateTime();
                             $dt->setTimeStamp((int)$mterm[$j][$i]);
-                            $dum1 = $dt->format($datf);
+                            $dum1 = strtr($dt->format($datf), $trans_lang);
                         } else {
                             $dum1 = '';
                         }
@@ -95,7 +95,7 @@ if ($file != '') {
           <td align="center" style="width:8px;">:</td>
           <td align="left"><?php echo applyFactor($goalb[$j][$i], $goalfaktor); ?></td>
 <?php
-                    if (isLeagueVB() == TRUE) {
+                    if (isLeagueVB() == true) {
                         getPointsFromCommentVB($mnote[$j][$i], $pointplus, $pointminus, $setplus, $setminus, $error);
 ?>
           <td style="width:0px;">&nbsp;</td>
