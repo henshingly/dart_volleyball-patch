@@ -73,6 +73,7 @@ if ($lmtype == 0 && $st > 0) {
     table {border:1pt solid #000; border-radius:6px; margin:2pt auto;}
     td {padding:10; white-space:nowrap;}
     th {border-bottom:1px solid #000;}
+    tr.zebra td {background:#eee; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
     h1 {font:14pt bolder;}
     caption {margin-top:10pt; font-weight:bolder; white-space:nowrap;}
     @media print {
@@ -247,7 +248,7 @@ if ($lmtype == 0 && $st > 0) {
       }
       $spieleteam = $spiele[$i4];
 ?>
-    <tr>
+    <tr<?php echo ($i1 % 2 == 1) ? ' class="zebra"' : '';?>>
       <td align="right"><?php echo $platz;?>&nbsp;</td>
       <td><?php echo HTML_icon($teamname, 'teams');?>&nbsp;</td>
       <td><?php echo $teamname;?>&nbsp;</td>
