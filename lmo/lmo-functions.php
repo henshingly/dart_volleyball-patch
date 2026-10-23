@@ -371,15 +371,22 @@ $min_php_version = str_replace($lmo_version_search, '', $json_a['require']['php'
 $updatefilecheck_URL = $json_a['extra']['check'];
 
 // Check updateURL
-if (url_check($json_a['extra']['check'])) {
-    $LMO_UPDATE = file_get_contents($json_a['extra']['check'], false);
-    $json_update = json_decode($LMO_UPDATE, true, 4);
+$LMO_UPDATE = false;
+$json_update = null;
+if (!empty($json_a['extra']['check'])) {
+    $lmo_update_ctx = stream_context_create(array('http' => array('timeout' => 3, 'ignore_errors' => false)));
+    $LMO_UPDATE = @file_get_contents($json_a['extra']['check'], false, $lmo_update_ctx);
+    if ($LMO_UPDATE !== false) {
+        $json_update = json_decode($LMO_UPDATE, true, 4);
+    }
+}
+if (is_array($json_update) && isset($json_update['stable']['current'])) {
     $new_lmo_version = $json_update['stable']['current'];
-    $new_lmo_version_link = $json_update['stable']['download'];
-    $new_lmo_version_changelog = $json_update['stable']['changelog'];
-    $new_lmo_version_announcement = $json_update['stable']['announcement'];
-    $new_lmo_version_time = $json_update['stable']['time'];
-    $new_lmo_version_require_php = $json_update['stable']['require']['php'];
+    $new_lmo_version_link = $json_update['stable']['download'] ?? '';
+    $new_lmo_version_changelog = $json_update['stable']['changelog'] ?? '';
+    $new_lmo_version_announcement = $json_update['stable']['announcement'] ?? '';
+    $new_lmo_version_time = $json_update['stable']['time'] ?? '';
+    $new_lmo_version_require_php = $json_update['stable']['require']['php'] ?? '';
 } else {
     // The updateURL is unreachable.
     $new_lmo_version = $json_a['version'];
@@ -433,13 +440,6 @@ function lmo_sanitize_and_log($data, $source = 'unknown', $isStrict = true)
 // First, rebuild the GET/POST command individually, then rebuild the entire REQUEST.
 $_GET     = lmo_sanitize_and_log($_GET, '$_GET', true);
 $_POST    = lmo_sanitize_and_log($_POST, '$_POST', (isset($_SESSION['lmouserok']) ? false : true));
-// $_COOKIE wird bewusst NICHT sanitisiert/geloggt: LMO setzt keine eigenen
-// Cookies (kein setcookie()-Aufruf im gesamten Code), daher stammen alle
-// Cookie-Werte von anderen, auf derselben Domain laufenden Anwendungen
-// (z.B. Cookie-Consent-Banner, Forensoftware). Eine serverseitige
-// "Bereinigung" wirkt sich ohnehin nicht auf das im Browser gespeicherte
-// Cookie aus, sodass jeder Request denselben Fremd-Cookie erneut als
-// vermeintlichen Angriff loggen wuerde.
 
 // Manually construct $_REQUEST from the already clean values
 $_REQUEST = array_merge($_GET, $_POST, $_COOKIE);
