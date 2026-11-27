@@ -31,7 +31,7 @@
 
 define('VB_MAX_RATIO', 9999999);
 define('VB_FACTOR', 10000);
-$vb_version = "<acronym title='Volleyball Patch sponsored by VV Berlin updated by Henshingly - Version 1.02'>vb1.01</acronym>";
+$vb_version = "<acronym title='Volleyball Patch sponsored by Berliner VV (https://berliner-vv.de/), updated by Henshingly - Version 1.02'>vb1.02</acronym>";
 $vb_tab_old    = false;
 $vb_tab_mid    = false;
 $vb_tab_max    = false;
