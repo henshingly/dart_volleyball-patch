@@ -230,16 +230,19 @@ function calcFileResultsVB($mnote, &$goala, &$goalb, &$msieg)
 // number of sets are not checked, also irregular set end
 function getResultStringVB($comment)
 {
-    $apos = strpos($comment, '(');
-    if ($apos === false) {
+    // Use the first bracket group that contains ball points like "25:10" or "25-10",
+    // so that notes like "Referee (Mueller) (25:10, 25:20)" work.
+    // Without such a group the first bracket group is used (reported as an error later).
+    if (preg_match_all('/\(([^()]*)\)/', $comment, $groups) == 0) {
         return '';
     }
-    $comment = substr($comment, $apos + 1);
-    $apos = strpos($comment, ')');
-    if ($apos === false) {
-        return '';
+    $comment = $groups[1][0];
+    foreach ($groups[1] as $group) {
+        if (preg_match('/\d\s*[:\-]\s*\d/', $group)) {
+            $comment = $group;
+            break;
+        }
     }
-    $comment = substr($comment, 0, $apos);
     $comment = str_replace(' ', '', $comment); //delete spaces
     $delimiters = [';', ',', '|'];
     $results = str_replace($delimiters, $delimiters[0], $comment);
@@ -351,11 +354,24 @@ function calcSetPointsVB($won, $norevert, $mnote, $satza, $satzb, &$punkte, &$vb
             $vb_mpoints[$a] = $vb_mpoints[$a] + $pointplus;
         }
     }
+    // Classify the result by the sets of winner and loser: a clear win (3:0 or 2:0),
+    // a win with sets lost (3:1) or a win in the deciding set (3:2 or 2:1).
+    // Works for matches played up to 3 and up to 2 winning sets. Results with less than
+    // two winning sets are treated as a deciding-set result like before.
+    $sets_win = max($satza, $satzb);
+    $sets_lose = min($satza, $satzb);
+    if ($sets_win >= 2 && $sets_lose == 0) {
+        $kind = 30;
+    } elseif ($sets_win >= 2 && $sets_lose < $sets_win - 1) {
+        $kind = 31;
+    } else {
+        $kind = 32;
+    }
     if ($won == true) {
-        if (abs($satza - $satzb) > 2) {
+        if ($kind == 30) {
             $punkte[$a] = $punkte[$a] + $p0s;
             $vb_set30[$a] = $vb_set30[$a] + 1;
-        } elseif (abs($satza - $satzb) > 1) {
+        } elseif ($kind == 31) {
             $punkte[$a] = $punkte[$a] + $p0s;
             $vb_set31[$a] = $vb_set31[$a] + 1;
         } else {
@@ -363,9 +379,9 @@ function calcSetPointsVB($won, $norevert, $mnote, $satza, $satzb, &$punkte, &$vb
             $vb_set32[$a] = $vb_set32[$a] + 1;
         }
     } else {
-        if (abs($satza - $satzb) > 2) {
+        if ($kind == 30) {
             $vb_set03[$a] = $vb_set03[$a] + 1;
-        } elseif (abs($satza - $satzb) > 1) {
+        } elseif ($kind == 31) {
             $vb_set13[$a] = $vb_set13[$a] + 1;
         } else {
             $punkte[$a] = $punkte[$a] + $p0u;
