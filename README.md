@@ -13,7 +13,7 @@ Der Patch besteht aus **ersetzten LMO-Dateien**. Er wird nach dem Entpacken übe
 2. Kopiere den Inhalt des Ordners `lmo/` in dein LMO-Hauptverzeichnis und überschreibe die vorhandenen Dateien. Dazu gehören auch die Ordner `lang/` und `lang/dart/`.
 3. Lege eine neue Liga an. Dort steht der **Liga-Typ** zur Auswahl (*Volleyball*, *Dart*, …), im Admin-Bereich unter *Neu* und später unter *Grundeinstellungen*.
 
-Da der LMO alles in Dateien (*.l98) speichert sind Änderungen an vorhanden Ligadateien unnötig. Vorhandene Ligadateien (`.l98`) bleiben unverändert lesbar. Neu sind nur die optionalen Einträge `LigaType` und `VBWinSets` (siehe Abschnitt „Volleyball“), die der LMO beim Speichern einer Liga schreibt.
+Da der LMO alle Daten in Dateien (`*.l98`) speichert, müssen vorhandene Ligadateien nicht angepasst werden. Sie funktionieren mit dem Patch unverändert weiter. Beim Speichern einer Liga schreibt der Patch lediglich die optionalen Einträge `LigaType` und `VBWinSets` in die Datei (siehe Abschnitt „Volleyball“).
 
 ### Enthaltene Dateien
 
