@@ -277,20 +277,14 @@ function getPointsFromCommentVB($comment, &$pointplus, &$pointminus, &$setplus, 
         $delimiters = [':', '-'];
         $value  = str_replace($delimiters, $delimiters[0], $value);
         $result = explode($delimiters[0], $value);
-        $i = 0;
-        foreach ($result as $point) {
-            if (is_numeric($point) == true) {
-                if ($i == 0) {
-                    $plus = $point;
-                } elseif ($i == 1) {
-                    $minus = $point;
-                }
-            } else {
-                $plus = 0;
-                $minus = 0;
-                $error = true;
-            }
-            $i = $i + 1;
+        // a set without two numeric ball points counts as 0:0 and is reported as an error
+        $plus = 0;
+        $minus = 0;
+        if (count($result) >= 2 && is_numeric($result[0]) && is_numeric($result[1])) {
+            $plus = $result[0];
+            $minus = $result[1];
+        } else {
+            $error = true;
         }
         $pointplus  = $pointplus  + $plus;
         $pointminus = $pointminus + $minus;
