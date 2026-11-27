@@ -32,7 +32,6 @@
 define('VB_MAX_RATIO', 9999999);
 define('VB_FACTOR', 10000);
 $vb_version = "<acronym title='Volleyball Patch sponsored by VV Berlin updated by Henshingly - Version 1.02'>vb1.01</acronym>";
-$vb_roundInfo  = false;
 $vb_tab_old    = false;
 $vb_tab_mid    = false;
 $vb_tab_max    = false;
@@ -46,7 +45,6 @@ $vb_set13      = [];
 $vb_set03      = [];
 $vb_ppoints    = [];
 $vb_mpoints    = [];
-// $vb_dpoints = array();
 
 //dynamic replacement for "hardCopy" in the original code
 function getTeamNumber($tab)
@@ -107,20 +105,18 @@ function setTabWidthVB(&$gesamtbreite)
 }
 
 // Table options from the league name (needed for old league files without extra options):
-// " -S" round info, " -O" old sort order, " -X" full table, " -M" middle sized table.
+// " -S" (no function any more, only removed from the title), " -O" old sort order, " -X" full table, " -M" middle sized table.
 // A suffix counts only as a separate word (end of name or followed by a space),
 // upper and lower case are accepted. The suffixes are removed from the title.
 function setOptionsVB(&$output_titel)
 {
-    global $vb_roundInfo, $vb_tab_max, $vb_tab_mid, $vb_tab_old;
+    global $vb_tab_max, $vb_tab_mid, $vb_tab_old;
     if (isLeagueVB() == true) {
-        $vb_roundInfo = false;
         $vb_tab_old = false;
         $vb_tab_max = false;
         $vb_tab_mid = false;
         if (preg_match_all('/ -([OSXM])(?= |$)/i', $output_titel, $matches, PREG_OFFSET_CAPTURE)) {
             $letters = array_map('strtoupper', array_column($matches[1], 0));
-            $vb_roundInfo = in_array('S', $letters, true);
             $vb_tab_old = in_array('O', $letters, true);
             $vb_tab_max = in_array('X', $letters, true);
             $vb_tab_mid = in_array('M', $letters, true);
@@ -171,11 +167,6 @@ function getTableModeVB()
         return 'long';
     }
     return 'short';
-}
-
-function showVBExtendedTable()
-{
-    return (isLeagueVB() == true) && (getTableModeVB() != 'short');
 }
 
 function hideLossColumnVB()
@@ -249,11 +240,14 @@ function getResultStringVB($comment)
     return $results;
 }
 
+// Not used at the moment: returns the first 6 characters of the match note (location code).
 function getLocationStringVB($comment)
 {
     return substr($comment, 0, 6);
 }
 
+// Not used at the moment: returns the referee team, the first word of the match note
+// after position 7 and before the bracket with the set results.
 function getSrTeamStringVB($comment)
 {
     $astring = substr($comment, 7, 255) . ' ';
