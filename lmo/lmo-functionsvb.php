@@ -54,25 +54,38 @@ function getTeamNumber($tab)
     return  intval(substr($tab, -7));
 }
 
-function getVolleyballNameVB()
+// Names that mark a league as a volleyball league (matched case-insensitively):
+// the fixed word "Volleyball" plus the word from the language file (number 2000),
+// also without a trailing explanation in brackets, e.g. "Volleyball (Odbojka)".
+function getVolleyballNamesVB()
 {
     global $text;
-    //set default
-    $vbtext = 'Volleyball';
-    if ($text[2000] != '') {
-        $vbtext = $text[2000];
+    $names = ['Volleyball'];
+    if (isset($text[2000]) && trim($text[2000]) != '') {
+        $langname = trim($text[2000]);
+        $names[] = $langname;
+        $bracket = strpos($langname, '(');
+        if ($bracket !== false && trim(substr($langname, 0, $bracket)) != '') {
+            $names[] = trim(substr($langname, 0, $bracket));
+        }
     }
-    return $vbtext;
+    return array_unique($names);
 }
 
 function isLeagueVB()
 {
     global $titel, $ligaType;
-    if ((strpos($titel, getVolleyballNameVB()) > -1) || (isset($ligaType) && $ligaType == 'volleyball')) {
+    if (isset($ligaType) && strtolower(trim($ligaType)) == 'volleyball') {
         return true;
-    } else {
-        return false;
     }
+    $leaguename = isset($titel) ? (string)$titel : '';
+    foreach (getVolleyballNamesVB() as $name) {
+        $found = function_exists('mb_stripos') ? mb_stripos($leaguename, $name, 0, 'UTF-8') : stripos($leaguename, $name);
+        if ($found !== false) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function setTabWidthVB(&$gesamtbreite)
@@ -93,33 +106,25 @@ function setTabWidthVB(&$gesamtbreite)
     }
 }
 
+// Table options from the league name (needed for old league files without extra options):
+// " -S" round info, " -O" old sort order, " -X" full table, " -M" middle sized table.
+// A suffix counts only as a separate word (end of name or followed by a space),
+// upper and lower case are accepted. The suffixes are removed from the title.
 function setOptionsVB(&$output_titel)
 {
     global $vb_roundInfo, $vb_tab_max, $vb_tab_mid, $vb_tab_old;
     if (isLeagueVB() == true) {
-        $vbposo = strpos($output_titel, ' -O');
-        $vbposs = strpos($output_titel, ' -S');
-        $vbposx = strpos($output_titel, ' -X');
-        $vbposm = strpos($output_titel, ' -M');
-        $vb_roundInfo  = ($vbposs > -1);
-        $vb_tab_old = ($vbposo > -1);
-        $vb_tab_max = ($vbposx > -1);
-        $vb_tab_mid = ($vbposm > -1);
-        if ($vbposo === false) {
-            $vbposo = 999;
-        }
-        if ($vbposs === false) {
-            $vbposs = 999;
-        }
-        if ($vbposx === false) {
-            $vbposx = 999;
-        }
-        if ($vbposm === false) {
-            $vbposm = 999;
-        }
-        $vbposmin = min($vbposs, $vbposx, $vbposm, $vbposo);
-        if ($vbposmin > -1) {
-            $output_titel = substr($output_titel, 0, $vbposmin);
+        $vb_roundInfo = false;
+        $vb_tab_old = false;
+        $vb_tab_max = false;
+        $vb_tab_mid = false;
+        if (preg_match_all('/ -([OSXM])(?= |$)/i', $output_titel, $matches, PREG_OFFSET_CAPTURE)) {
+            $letters = array_map('strtoupper', array_column($matches[1], 0));
+            $vb_roundInfo = in_array('S', $letters, true);
+            $vb_tab_old = in_array('O', $letters, true);
+            $vb_tab_max = in_array('X', $letters, true);
+            $vb_tab_mid = in_array('M', $letters, true);
+            $output_titel = substr($output_titel, 0, $matches[0][0][1]);
         }
         applyTableModeVB();
     }
