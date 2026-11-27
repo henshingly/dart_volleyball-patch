@@ -28,6 +28,7 @@ $xanzst = isset($_POST['xanzst']) ? $_POST['xanzst'] : 0;
 $xanzsp = isset($_POST['xanzsp']) ? $_POST['xanzsp'] : 0;
 $xteams = isset($_POST['xteams']) ? $_POST['xteams'] : 0;
 $xligaType = isset($_POST['xligaType']) ? $_POST['xligaType'] : '';
+$xvbWinSets = (isset($_POST['xvbWinSets']) && $_POST['xvbWinSets'] == 2) ? 2 : 3;
 
 if ($newpage == 0) {
     if ($xfile == '') {
@@ -75,6 +76,7 @@ if ($newpage == 3) {
     $titel = $xtitel;
     $lmtype = $xtype;
     $ligaType = $xligaType;
+    $vbWinSets = $xvbWinSets;
     $anzteams = $xteams;
     if ($xtype == 0) {
         $anzst = $xanzst;
@@ -224,6 +226,7 @@ if ($newpage < 3) {?>
               <input type="hidden" name="xtitel" value="<?php echo $xtitel; ?>">
               <input type="hidden" name="xtype" value="<?php echo $xtype; ?>">
               <input type="hidden" name="xligaType" value="<?php echo $xligaType; ?>">
+              <input type="hidden" name="xvbWinSets" value="<?php echo $xvbWinSets; ?>">
 <?php
     }
     if ($newpage > 1) {?>
@@ -253,7 +256,7 @@ if ($newpage == 0) {?>
                   <td width="20">&nbsp;</td>
                   <td class="nobr" align="right"><acronym title="<?php echo $text[1001]; ?>"><?php echo $text[1000]; ?></acronym></td>
                   <td class="nobr" align="left"><acronym title="<?php echo $text[1001]; ?>">
-                    <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit()">
+                    <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit(); document.getElementById('vbwinsetsrow').style.display = (this.value == 'volleyball') ? '' : 'none';">
                           <option value="sonstiges"<?php if ($xligaType == 'sonstiges') {
                               echo ' selected';
                           } ?>><?php echo $text[1002]?></option>
@@ -273,6 +276,21 @@ if ($newpage == 0) {?>
                               echo ' selected';
                           } ?>><?php echo $text[2000]?></option>
                     </select></acronym></td>
+                </tr>
+                <tr id="vbwinsetsrow"<?php if ($xligaType != 'volleyball') {
+                    echo ' style="display:none"';
+                } ?>>
+                  <td width="20">&nbsp;</td>
+                  <td class="nobr" align="right"><?php echo $text[2030]; ?></td>
+                  <td class="nobr" align="left">
+                    <select class="lmo-formular-input" name="xvbWinSets" onChange="dolmoedit()">
+                      <option value="3"<?php if ($xvbWinSets == 3) {
+                          echo ' selected';
+                      } ?>>3</option>
+                      <option value="2"<?php if ($xvbWinSets == 2) {
+                          echo ' selected';
+                      } ?>>2</option>
+                    </select></td>
                 </tr>
                 <tr>
                   <td width="20">&nbsp;</td>
