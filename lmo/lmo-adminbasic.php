@@ -37,6 +37,9 @@ if ($file != '') {
                 $favteam = isset($_POST['xfavteam']) ? trim($_POST['xfavteam']) : $favteam;
                 $selteam = isset($_POST['xselteam']) ? trim($_POST['xselteam']) : $selteam;
                 $ligaType = isset($_POST['xligaType']) ? trim($_POST['xligaType']) : $ligaType;
+                if (isset($_POST['xvbWinSets'])) {
+                    $vbWinSets = ($_POST['xvbWinSets'] == 2) ? 2 : 3;
+                }
                 if ($lmtype == 1) {
                     $playoffmode = isset($_POST['xplayoffmode']) && is_numeric($_POST['xplayoffmode']) ? $_POST['xplayoffmode'] : $playoffmode;
                 }
@@ -179,7 +182,7 @@ if ($file != '') {
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
-                          <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit()">
+                          <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit(); document.getElementById('vbwinsetsrow').style.display = (this.value == 'volleyball') ? '' : 'none';">
                                 <option value="sonstiges"<?php if ($ligaTypeAnzeige == 'sonstiges') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1002]?></option>
@@ -200,6 +203,20 @@ if ($file != '') {
                                 } ?>><?php echo $text[1006]?></option>
                           </select></td>
                         <td class="nobr" align="left"><acronym title="<?php echo $text[1001]; ?>"><?php echo $text[1000]; ?></acronym></td>
+                      </tr>
+                      <tr id="vbwinsetsrow"<?php if ($ligaTypeAnzeige != 'volleyball') {
+                          echo ' style="display:none"';
+                      } ?>>
+                        <td class="nobr" align="right">
+                          <select class="lmo-formular-input" name="xvbWinSets" onChange="dolmoedit()">
+                                <option value="3"<?php if (getWinSetsVB() == 3) {
+                                    echo ' selected';
+                                } ?>>3</option>
+                                <option value="2"<?php if (getWinSetsVB() == 2) {
+                                    echo ' selected';
+                                } ?>>2</option>
+                          </select></td>
+                        <td class="nobr" align="left"><?php echo $text[2030]; ?></td>
                       </tr>
 <?php
             if ($lmtype == 0) { ?>

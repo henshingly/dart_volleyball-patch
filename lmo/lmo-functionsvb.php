@@ -86,6 +86,32 @@ function isLeagueVB()
     return false;
 }
 
+// Number of sets a team has to win (3 = best of 5, 2 = best of 3). Default is 3.
+function getWinSetsVB()
+{
+    global $vbWinSets;
+    return (isset($vbWinSets) && $vbWinSets == 2) ? 2 : 3;
+}
+
+// Column headings of the result classes in the full table
+function getSetHeadersVB()
+{
+    if (getWinSetsVB() == 2) {
+        return ['2:0', '2:1', '1:2', '0:2'];
+    }
+    return ['3:0', '3:1', '3:2', '2:3', '1:3', '0:3'];
+}
+
+// Number of teams per result class in the full table for team $i
+function getSetValuesVB($i)
+{
+    global $vb_set30, $vb_set31, $vb_set32, $vb_set23, $vb_set13, $vb_set03;
+    if (getWinSetsVB() == 2) {
+        return [$vb_set30[$i], $vb_set32[$i], $vb_set23[$i], $vb_set03[$i]];
+    }
+    return [$vb_set30[$i], $vb_set31[$i], $vb_set32[$i], $vb_set23[$i], $vb_set13[$i], $vb_set03[$i]];
+}
+
 function setTabWidthVB(&$gesamtbreite)
 {
     global $vb_tab_mid, $vb_tab_max;
@@ -98,7 +124,7 @@ function setTabWidthVB(&$gesamtbreite)
             $gesamtbreite += 5;
         } else {
             if ($vb_tab_max == true) {
-                $gesamtbreite += 7;
+                $gesamtbreite += count(getSetHeadersVB());
             }
         }
     }

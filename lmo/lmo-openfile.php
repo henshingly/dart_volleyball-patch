@@ -21,6 +21,7 @@ $titel = '';
 $ergebnis = $mittore = $ligastats1 = $kreuz = $plan = $kurve = 1;
 $datc = $nticker = $lmtype = 0;
 $ligaType = '';
+$vbWinSets = 3;
 if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsadmin($file)) {
     if (substr($file, -4) == '.l98') {
         $daten = [];
@@ -49,6 +50,8 @@ if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsa
                             case 'Type':         $lmtype = stripslashes($wert);
                                 break;
                             case 'LigaType':     $ligaType = stripslashes($wert);
+                                break;
+                            case 'VBWinSets':    $vbWinSets = ($wert == 2) ? 2 : 3;
                                 break;
                             case 'Teams':        $anzteams = $wert;
                                 break;

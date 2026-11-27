@@ -29,7 +29,11 @@ Es sind keine Änderungen an einer Datenbank nötig, und die Ligadateien (`.l98`
 
 ## Volleyball
 
-Eine Liga ist eine Volleyball-Liga, wenn der **Liga-Typ „Volleyball“** gewählt ist oder der Liganame das Wort „Volleyball“ enthält.
+Eine Liga ist eine Volleyball-Liga, wenn der **Liga-Typ „Volleyball“** gewählt ist oder der Liganame das Wort „Volleyball“ enthält. Beides ist gleichwertig, die Groß- und Kleinschreibung spielt keine Rolle. Ältere Ligadateien ohne Liga-Typ werden also weiter über den Namen erkannt, und in den Grundeinstellungen ist dann „Volleyball“ vorausgewählt.
+
+### Gewinnsätze
+
+Bei Liga-Typ „Volleyball“ gibt es in den Grundeinstellungen die Einstellung **Gewinnsätze** (3 oder 2). Standard sind **3 Gewinnsätze** (Spiele bis 3:0, 3:1, 3:2). Bei **2 Gewinnsätzen** (Spiele bis 2:0 oder 2:1) heißen die Spalten der vollständigen Tabelle 2:0, 2:1, 1:2 und 0:2. Die Einstellung wird in der Ligadatei als `VBWinSets=2` gespeichert, bei 3 Gewinnsätzen steht nichts in der Datei. Ältere Ligen haben deshalb automatisch 3 Gewinnsätze.
 
 ### Ergebnisse eingeben
 
@@ -52,7 +56,7 @@ Die Darstellung wird über einen Zusatz im Liganamen gewählt:
 | `Volleyball Saison XY` | kurz: Punkte 3P … 0P, weniger Spalten |
 | `Volleyball Saison XY -O` | alte Sortierung mit Differenz statt Quotient |
 
-Das Wort im Namen kann über die Sprachdatei (Nummer 2000) angepasst werden. Standardmäßig lautet es „Volleyball“.
+Das Wort im Namen kann über die Sprachdatei (Nummer 2000) angepasst werden. Standardmäßig lautet es „Volleyball“. Die Zusätze `-O`, `-S`, `-X` und `-M` zählen nur als eigenes Wort am Ende des Namens oder vor einem Leerzeichen (Groß- und Kleinschreibung egal) und werden aus dem angezeigten Titel entfernt. `-S` hat keine Funktion mehr, wird aber ebenfalls entfernt.
 
 ### Punkte
 
@@ -71,7 +75,7 @@ Die Texte stehen in `lang/dart/lang-<Sprache>.txt`.
 ## Hinweise zur Entwicklung
 
 * Der Patch ist für den aktuellen **lmo_php8** gedacht und mit PHP 8.3 getestet: Tabelle, Ergebnisse, Spielplan, Kreuztabelle, Fieberkurven und Statistik, im Admin-Bereich Öffnen, Ergebnisse, Tabelle, Mannschaften, Grundeinstellungen und Speichern.
-* Der Code ist noch nicht nach PSR-12 formatiert und verwendet Windows-Zeilenenden (CRLF).
+* Der Code ist nach PSR-12 formatiert und verwendet Unix-Zeilenenden (LF).
 * Das optionale **ICS-Kalender-Addon** ([henshingly/ics-calendar](https://github.com/henshingly/ics-calendar)) ist mit eingebaut: Die Dateien `lmo-openfile.php`, `lmo-savefile.php`, `lmo-adminbasic.php`, `lmo-adminnew.php` und `lmo-showtable.php` enthalten die gleichen Anbindungen wie der aktuelle LMO. Sie sind nur aktiv, wenn `addon/ics/lmo-ics.php` vorhanden ist.
 
 ## Herkunft und Lizenz

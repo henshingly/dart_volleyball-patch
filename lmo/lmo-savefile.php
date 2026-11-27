@@ -42,6 +42,9 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                 if ($ligaType) {
                     fputs($datei, 'LigaType='.$ligaType."\n");
                 }
+                if (isset($vbWinSets) && $vbWinSets == 2) {
+                    fputs($datei, 'VBWinSets=2'."\n");
+                }
                 fputs($datei, 'Teams='.$anzteams."\n");
                 fputs($datei, 'goalfaktor='.$goalfaktor."\n");
                 fputs($datei, 'pointsfaktor='.$pointsfaktor."\n");

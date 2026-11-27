@@ -93,7 +93,11 @@ if (isLeagueVB() == true) {
         echo "<th width='2'>&nbsp;</th><th align='right'>3P</th><th align='right'>2P</th><th align='right'>1P</th><th align='right'>0P</th>\n";
     } else {
         if ($vb_tab_max == true) {
-            echo "<th width='2'>&nbsp;</th><th align='right'>3:0</th><th align='right'>3:1</th><th align='right'>3:2</th><th align='right'>2:3</th><th align='right'>1:3</th><th align='right'>0:3</th>\n";
+            echo "<th width='2'>&nbsp;</th>";
+            foreach (getSetHeadersVB() as $setHeader) {
+                echo "<th align='right'>" . $setHeader . '</th>';
+            }
+            echo "\n";
         }
     }
 }
@@ -315,12 +319,9 @@ for ($x = 1; $x <= $anzteams; $x++) {
         } else {
             if ($vb_tab_max == true) {
                 echo "<td class='".$lmo_tabelle_class."' width='2'>&nbsp;</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set30[$i]."</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set31[$i]."</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set32[$i]."</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set23[$i]."</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set13[$i]."</td>\n";
-                echo "<td class='".$lmo_tabelle_class."' align='right'>".$vb_set03[$i]."</td>\n";
+                foreach (getSetValuesVB($i) as $setValue) {
+                    echo "<td class='".$lmo_tabelle_class."' align='right'>".$setValue."</td>\n";
+                }
             }
         }
     }

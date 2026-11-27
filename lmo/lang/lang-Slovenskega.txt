@@ -624,6 +624,7 @@
 2021=Osvojene žoge
 2022=Žoge izgubljene
 2025=Quot.
+2030=Zmagovalni nizi
 3000=Ustvarite načrt igre za drugi polčas
 3001=Liga ima liho število dni tekem. Nobenega povratnega potovanja ni bilo mogoče identificirati.
 3002=Načrt igre za drugi polčas je bil uspešno shranjen.

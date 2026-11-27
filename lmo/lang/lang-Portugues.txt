@@ -624,6 +624,7 @@
 2021=Bolas ganhas
 2022=Bolas perdidas
 2025=Quot.
+2030=Sets vencedores
 3000=Criar plano de jogo para o segundo tempo
 3001=A liga tem um número ímpar de dias de jogos. Nenhuma viagem de ida e volta foi identificada.
 3002=O plano de jogo do segundo tempo foi salvo com sucesso.

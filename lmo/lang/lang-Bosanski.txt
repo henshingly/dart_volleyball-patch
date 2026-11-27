@@ -624,6 +624,7 @@
 2021=Osvojeni poeni
 2022=Izgubljeni poeni
 2025=Quot.
+2030=Pobjednički setovi
 3000=Kreiraj plan igre za drugo poluvrijeme
 3001=Liga ima neparan broj dana utakmica. Nije moguće utvrditi povratno putovanje.
 3002=Plan igre drugog poluvremena je uspješno sačuvan.

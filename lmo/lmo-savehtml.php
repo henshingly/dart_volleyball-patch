@@ -225,7 +225,11 @@ if ($lmtype == 0 && $st > 0) {
             if ($vb_tab_mid == true) {
                 echo "      <th width='2'>&nbsp;</th><th align='right'>3P</th><th align='right'>2P</th><th align='right'>1P</th><th align='right'>0P</th>\n";
             } elseif ($vb_tab_max == true) {
-                echo "      <th width='2'>&nbsp;</th><th align='right'>3:0</th><th align='right'>3:1</th><th align='right'>3:2</th><th align='right'>2:3</th><th align='right'>1:3</th><th align='right'>0:3</th>\n";
+                echo "      <th width='2'>&nbsp;</th>";
+                foreach (getSetHeadersVB() as $setHeader) {
+                    echo "<th align='right'>" . $setHeader . '</th>';
+                }
+                echo "\n";
             }
         }
         ?>
@@ -299,12 +303,9 @@ if ($lmtype == 0 && $st > 0) {
                     echo "      <td align='right'>" . ($vb_set03[$i4] + $vb_set13[$i4]) . "</td>\n";
                 } elseif ($vb_tab_max == true) {
                     echo "      <td width='2'>&nbsp;</td>\n";
-                    echo "      <td align='right'>" . $vb_set30[$i4] . "</td>\n";
-                    echo "      <td align='right'>" . $vb_set31[$i4] . "</td>\n";
-                    echo "      <td align='right'>" . $vb_set32[$i4] . "</td>\n";
-                    echo "      <td align='right'>" . $vb_set23[$i4] . "</td>\n";
-                    echo "      <td align='right'>" . $vb_set13[$i4] . "</td>\n";
-                    echo "      <td align='right'>" . $vb_set03[$i4] . "</td>\n";
+                    foreach (getSetValuesVB($i4) as $setValue) {
+                        echo "      <td align='right'>" . $setValue . "</td>\n";
+                    }
                 }
             }
             ?>

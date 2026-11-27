@@ -624,6 +624,7 @@
 2021=Baller vant
 2022=Tapte baller
 2025=Quot.
+2030=Vinnersett
 3000=Lag andre omgangsspillplan
 3001=Ligaen har et oddetall kampdager. Ingen rundtur kunne identifiseres.
 3002=Spillplanen i andre omgang ble reddet.
