@@ -169,11 +169,6 @@ function getTableModeVB()
     return 'short';
 }
 
-function hideLossColumnVB()
-{
-    return false;
-}
-
 function insertArraysVB(&$array, $anzteams)
 {
     global $vb_ppoints, $vb_mpoints,

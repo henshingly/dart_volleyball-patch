@@ -85,11 +85,7 @@ if ($hidr != 1) { ?>
     <th style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
 <?php
 } ?>
-<?php
-if (hideLossColumnVB() == false) { ?>
     <th style="text-align:enter"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
-<?php
-} ?>
 <?php
 //Volleyball expand Header 1
 if (isLeagueVB() == true) {
@@ -306,11 +302,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $unent[$i] . $dumm2; ?></td>
 <?php
     } ?>
-<?php
-    if (hideLossColumnVB() == false) { ?>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $nieder[$i] . $dumm2; ?></td>
-<?php
-    } ?>
 <?php
     //Volleyball - expand table 1
     if (isLeagueVB() == true) {
