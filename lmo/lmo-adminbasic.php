@@ -169,6 +169,9 @@ if ($file != '') {
                     <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
 <?php
     if ($show == 0) {
+        // Old leagues without a league type are recognised as volleyball by their name;
+        // preselect that type so that saving the basic settings stores it.
+        $ligaTypeAnzeige = (($ligaType == '' || $ligaType == 'sonstiges') && isLeagueVB()) ? 'volleyball' : $ligaType;
         if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) { ?>
                       <tr>
                         <td class="nobr" align="right"><input class="lmo-formular-input" type="text" name="xtitel" size="40" maxlength="60" value="<?php echo $titel; ?>" onChange="dolmoedit()"></td>
@@ -177,22 +180,22 @@ if ($file != '') {
                       <tr>
                         <td class="nobr" align="right">
                           <select class="lmo-formular-input" name="xligaType" onChange="dolmoedit()">
-                                <option value="sonstiges"<?php if ($ligaType == 'sonstiges') {
+                                <option value="sonstiges"<?php if ($ligaTypeAnzeige == 'sonstiges') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1002]?></option>
-                                <option value="dart"<?php if ($ligaType == 'dart') {
+                                <option value="dart"<?php if ($ligaTypeAnzeige == 'dart') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1003]?></option>
-                                <option value="volleyball"<?php if ($ligaType == 'volleyball') {
+                                <option value="volleyball"<?php if ($ligaTypeAnzeige == 'volleyball') {
                                     echo ' selected';
                                 } ?>><?php echo $text[2000]?></option>
-                                <option value="handball"<?php if ($ligaType == 'handball') {
+                                <option value="handball"<?php if ($ligaTypeAnzeige == 'handball') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1004]?></option>
-                                <option value="fussball"<?php if ($ligaType == 'fussball') {
+                                <option value="fussball"<?php if ($ligaTypeAnzeige == 'fussball') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1005]?></option>
-                                <option value="eishockey"<?php if ($ligaType == 'eishockey') {
+                                <option value="eishockey"<?php if ($ligaTypeAnzeige == 'eishockey') {
                                     echo ' selected';
                                 } ?>><?php echo $text[1006]?></option>
                           </select></td>
