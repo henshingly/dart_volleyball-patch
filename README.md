@@ -80,6 +80,6 @@ Die Texte stehen in `lang/dart/lang-<Sprache>.txt`.
 
 ## Herkunft und Lizenz
 
-* Volleyball-Patch: ursprünglich gesponsert vom VV Berlin, weiterentwickelt von Henshingly.
+* Volleyball-Patch: ursprünglich gesponsert vom [Berliner VV](https://berliner-vv.de/), weiterentwickelt von Henshingly.
 * Dart-Patch: Portierung des Dart-Hacks auf den aktuellen LMO.
 * Lizenz: GNU General Public License (wie der LMO).
