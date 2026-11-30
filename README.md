@@ -5,7 +5,7 @@ Dieser Patch erweitert den LMO (lmo_php8) um zwei Sportarten:
 * **Volleyball** – Satzergebnisse, Satz- und Ballpunkte, Tabellen mit Satzquotient und Ballquotient
 * **Dart** – Legs, Spielabsage/-abbruch/-verlegung und Entscheidungsspiele
 
-**Voraussetzung:** [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0**. Die Dateien des Patches basieren auf diesem Stand.
+**Voraussetzung:** [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0**. Die Dateien des Patches basieren auf diesem Stand. Sie enthalten auch die Anbindungen (Hooks) für die Addons Teamvergleich, ICS-Kalender und Vereinsplan, die im Kern enthalten sind.
 
 Der Patch besteht aus **ersetzten LMO-Dateien**. Er wird nach dem Entpacken über die vorhandenen Dateien des LMO kopiert.
 

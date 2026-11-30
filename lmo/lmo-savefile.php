@@ -96,19 +96,20 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     fputs($datei, 'playdown='.$playdown."\n");
                     fputs($datei, 'playoffmode='.$playoffmode."\n");
                 }
-                fputs($datei, 'DatC='.$datc."\n");
-                fputs($datei, 'DatS='.$dats."\n");
-                fputs($datei, 'DatM='.$datm."\n");
-                fputs($datei, 'DatF='.$datf."\n");
-                fputs($datei, 'urlT='.$urlt."\n");
-                fputs($datei, 'urlB='.$urlb."\n");
-                fputs($datei, 'icsT='.(isset($icst) ? $icst : 0)."\n");
-                fputs($datei, 'Plan='.$plan."\n");
-                fputs($datei, 'Ergebnis='.$ergebnis."\n");
-                fputs($datei, 'mittore='.$mittore."\n");
-                fputs($datei, 'favTeam='.$favteam."\n");
-                fputs($datei, 'selTeam='.$selteam."\n");
-                fputs($datei, 'ticker='.$nticker."\n");
+                fputs($datei, 'DatC=' . $datc . "\n");
+                fputs($datei, 'DatS=' . $dats . "\n");
+                fputs($datei, 'DatM=' . $datm . "\n");
+                fputs($datei, 'DatF=' . $datf . "\n");
+                fputs($datei, 'urlT=' . $urlt . "\n");
+                fputs($datei, 'urlB=' . $urlb . "\n");
+                fputs($datei, 'icsT=' . (isset($icst) ? $icst : 0) . "\n");
+                fputs($datei, 'stats=' . (isset($stats) ? $stats : 0) . "\n");
+                fputs($datei, 'Plan=' . $plan . "\n");
+                fputs($datei, 'Ergebnis=' . $ergebnis . "\n");
+                fputs($datei, 'mittore=' . $mittore . "\n");
+                fputs($datei, 'favTeam=' . $favteam . "\n");
+                fputs($datei, 'selTeam=' . $selteam . "\n");
+                fputs($datei, 'ticker=' . $nticker . "\n");
 
                 if ($lmtype == 0) {
                     fputs($datei, 'Graph='.$kurve."\n");
@@ -270,6 +271,11 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     unlink(PATH_TO_LMO.'/'.$diroutput.'/viewer_'.substr($file, 0, -4).'_count.txt');
                 }
                 fclose($datei);
+                /* Vereinsplan-Addon */
+                if (is_file(PATH_TO_ADDONDIR . '/vereinsplan/lmo-savefile.inc.php')) {
+                    include(PATH_TO_ADDONDIR . '/vereinsplan/lmo-savefile.inc.php');
+                }
+                /* Vereinsplan-Addon */
             } else {
                 echo getMessage($text[283], true);
             }
