@@ -19,7 +19,7 @@
 
 
 
-$addm = $_SERVER['PHP_SELF'] . '?file=' . $file . '&amp;action=';
+$addm = $_SERVER['PHP_SELF'] . '?file=' . lmo_url_path($file) . '&amp;action=';
 if ($file != '') {
     require(PATH_TO_LMO . '/lmo-openfile.php');
     // lmo-openfile.php kann $file bei ungueltiger/nicht vorhandener Liga
