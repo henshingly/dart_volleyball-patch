@@ -51,7 +51,7 @@ if ($file != '') {
             echo $teamk[$i];
         }     ?></acronym>
           </td>
-          <td><?php echo HTML_smallTeamIcon($file, $teams[$i], " alt=''"); ?>&nbsp;</td>
+          <td><?php echo HTML_icon($teams[$i], 'teams', 'small', " alt=''"); ?>&nbsp;</td>
         </tr><?php
       }?>
       </table>
@@ -77,9 +77,9 @@ if ($file != '') {
         <tr>
           <th class="text-right"><?php echo $teams[$show_stat1];?></th>
           <th class="text-center"><?php
-            echo HTML_smallTeamIcon($file, $teams[$show_stat1], " alt=''").'&nbsp;';
+            echo HTML_icon($teams[$show_stat1], 'teams', 'small', " alt=''").'&nbsp;';
           if ($show_stat2 > 0 && $show_stat1 != $show_stat2) {
-              echo '&nbsp;'.HTML_smallTeamIcon($file, $teams[$show_stat2], " alt=''");
+              echo '&nbsp;'.HTML_icon($teams[$show_stat2], 'teams', 'small', " alt=''");
           }?>
           </th><?php
           if ($show_stat2 > 0 && $show_stat1 != $show_stat2) {?>
@@ -349,7 +349,7 @@ $file = isset($file) ? $file : null;
       <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0"><?php
       for ($i = 1;$i <= $anzteams;$i++) {?>
         <tr>
-          <td><?php echo HTML_smallTeamIcon($file, $teams[$i], " alt=''"); ?>&nbsp;</td>
+          <td><?php echo HTML_icon($teams[$i], 'teams', 'small', " alt=''"); ?>&nbsp;</td>
           <td align="left">
             <acronym title="<?php echo $text[57].' '.$teams[$i]?>"><?php
         if ($i != $show_stat2) {

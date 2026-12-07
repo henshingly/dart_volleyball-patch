@@ -237,7 +237,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
         }
     } ?>
     <td class="<?php echo $lmo_tabelle_class; ?>"><img src='<?php echo URL_TO_IMGDIR . '/lmo-tab' . $y . '.svg'; ?>' width="9" height="9" border="0" alt=""></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php echo HTML_smallTeamIcon($file, $teams[$i], ' alt=""'); ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="left"><?php
     echo $dummy . $teams[$i] . $dumm2;
     if (($teamu[$i] != '') && ($urlt == 1)) { ?>
@@ -258,7 +258,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
         * muss mit -1 multipliziert werden, um die Punkte/Tore richtig anzuzeigen
         */
 
-        $lmo_tabellennotiz = ' <strong>' . HTML_smallTeamIcon($file, $teams[$i], ' alt=""') . $teams[$i] . '</strong>';
+        $lmo_tabellennotiz = ' <strong>' . HTML_icon($teams[$i], 'teams', 'small', ' alt=""') . $teams[$i] . '</strong>';
         //Straf-/Bonuspunkte
         if ($strafp[$i] != 0 || $strafm[$i] != 0) {
 

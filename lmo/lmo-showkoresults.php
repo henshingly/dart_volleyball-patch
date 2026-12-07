@@ -125,7 +125,7 @@ if ($file != '') {
                                         if ($plan == 1) {
                                             echo '</a>';
                                         }
-                                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
           <td class="nobr" align="center" width="10">-</td>
 <?php
                                         if ($m == 2) {
@@ -135,7 +135,7 @@ if ($file != '') {
                         }*/ else {
                                             echo '          <td class="nobr" align="left">';
                                         }
-                                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                                         if ($plan == 1) {
                                             echo '<a href="' . $addp . $teamb[$st - 1][$i] . '" title="' . $text[269] . '">';
                                         }
@@ -189,7 +189,7 @@ if ($file != '') {
                                         if ($plan == 1) {
                                             echo '</a>';
                                         }
-                                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
 
           <td class="nobr" align="center" width="10">-</td>
 <?php
@@ -200,7 +200,7 @@ if ($file != '') {
                         }*/ else {
                                             echo '          <td class="nobr" align="left">';
                                         }
-                                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                                         if ($plan == 1) {
                                             echo '<a href="' . $addp . $teama[$st - 1][$i] . '" title="' . $text[269] . '">';
                                         }
@@ -260,7 +260,7 @@ if ($file != '') {
                         if ($plan == 1) {
                             echo '</a>';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
           <td class="nobr" align="center" width="10">-</td>
 <?php
                         if ($m == 2) {
@@ -270,7 +270,7 @@ if ($file != '') {
                         }*/ else {
                             echo '          <td class="nobr" align="left">';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                         if ($plan == 1) {
                             echo '<a href="' . $addp . $teamb[$st - 1][$i] . '" title="' . $text[269] . '">';
                         }
@@ -324,7 +324,7 @@ if ($file != '') {
                         if ($plan == 1) {
                             echo '</a>';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
           <td class="nobr" align="center" width="10">-</td>
 <?php
                         if ($m == 1) {
@@ -334,7 +334,7 @@ if ($file != '') {
                         }*/ else {
                             echo '          <td class="nobr" align="left">';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                         if ($plan == 1) {
                             echo '<a href="' . $addp . $teama[$st - 1][$i] . '" title="' . $text[269] . '">';
                         }
@@ -394,7 +394,7 @@ if ($file != '') {
                         if ($plan == 1) {
                             echo '</a>';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
           <td class="nobr" align="center" width="10">-</td>
 <?php
                         if ($m == 2) {
@@ -404,7 +404,7 @@ if ($file != '') {
                         }*/ else {
                             echo '          <td class="nobr" align="left">';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                         if ($plan == 1) {
                             echo '<a href="' . $addp . $teamb[$st - 1][$i] . '" title="' . $text[269] . '">';
                         }
@@ -458,7 +458,7 @@ if ($file != '') {
                         if ($plan == 1) {
                             echo '</a>';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;'; ?></td>
+                        echo '&nbsp;' . HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;'; ?></td>
           <td class="nobr" align="center" width="10">-</td>
 <?php
                         if ($m == 1) {
@@ -468,7 +468,7 @@ if ($file != '') {
                         }*/ else {
                             echo '          <td class="nobr" align="left">';
                         }
-                        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""') . '&nbsp;';
+                        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                         if ($plan == 1) {
                             echo '<a href="' . $addp . $teama[$st - 1][$i] . '" title="' . $text[269] . '">';
                         }
@@ -513,8 +513,8 @@ if ($file != '') {
                                 $lmo_teamaicon = '';
                 $lmo_teambicon = '';
                 if ($urlb == 1 || $mnote[$st - 1][$i][$n] != '') {
-                    $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""');
-                    $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""');
+                    $lmo_teamaicon = HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""');
+                    $lmo_teambicon = HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""');
                 }
                 /** Spielbericht verlinken **/
                 if ($urlb == 1) {
