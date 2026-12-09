@@ -79,13 +79,13 @@ if ($tabonres == 2) { ?>
         echo $tabdat;
     } ?>&nbsp;</th>
     <th style="text-align:center"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th style="text-align:center"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:center"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
 <?php
 if ($hidr != 1) { ?>
-    <th style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
 <?php
 } ?>
-    <th style="text-align:enter"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:enter"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
 <?php
 //Volleyball expand Header 1
 if (isLeagueVB() == true) {
@@ -144,13 +144,13 @@ if ($tabpkt == 1) { ?>
 if ($tabonres == 2) { ?>
     <th style="width:2px;">&nbsp;</th>
     <th style="text-align:right"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
 <?php
     if ($hidr != 1) { ?>
-    <th style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
 <?php
     } ?>
-    <th style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
 <?php
     if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>
@@ -168,13 +168,13 @@ if ($tabonres == 2) { ?>
     } ?>
     <th style="width:2px;">&nbsp;</th>
     <th style="text-align:right"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
 <?php
     if ($hidr != 1) { ?>
-    <th style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
 <?php
     } ?>
-    <th style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
 <?php
     if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>
@@ -300,13 +300,13 @@ for ($x = 1; $x <= $anzteams; $x++) {
     } ?></td>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $spiele[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $siege[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $siege[$i] . $dumm2; ?></td>
 <?php
     if ($hidr != 1) { ?>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $unent[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $unent[$i] . $dumm2; ?></td>
 <?php
     } ?>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $nieder[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $nieder[$i] . $dumm2; ?></td>
 <?php
     //Volleyball - expand table 1
     if (isLeagueVB() == true) {
@@ -395,9 +395,9 @@ for ($x = 1; $x <= $anzteams; $x++) {
         $lmo_tabelle_class = 'lmoTabelleHeimbilanz'; ?>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $hspiele[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $hsiege[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $hunent[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $hnieder[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $hsiege[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $hunent[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $hnieder[$i] . $dumm2; ?></td>
 <?php
         if ($tabpkt == 0) { ?>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
@@ -428,9 +428,9 @@ for ($x = 1; $x <= $anzteams; $x++) {
         $lmo_tabelle_class = 'lmoTabelleGastbilanz'; ?>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>
     <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $aspiele[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $asiege[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $aunent[$i] . $dumm2; ?></td>
-    <td class="<?php echo $lmo_tabelle_class; ?>" align="right"><?php echo $dummy . $anieder[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $asiege[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $aunent[$i] . $dumm2; ?></td>
+    <td class="<?php echo $lmo_tabelle_class; ?> lmo-sm-hide" align="right"><?php echo $dummy . $anieder[$i] . $dumm2; ?></td>
 <?php
         if ($tabpkt == 0) { ?>
     <td class="<?php echo $lmo_tabelle_class; ?>" style="width:2px;">&nbsp;</td>

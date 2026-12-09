@@ -37,11 +37,11 @@ if ($file != '') {
     $addr = $_SERVER['PHP_SELF'].'?action=results&amp;file='.$file.'&amp;st=';
     ?>
 
-<table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
+<table class="lmoMiddle lmo-program" cellspacing="0" cellpadding="0" border="0">
   <tr>
     <td valign="top" align="center">
-      <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0"><?php
-      for ($i = 1;$i <= $anzteams;$i++) {?>
+      <table class="lmoMenu lmo-teamlist" cellspacing="0" cellpadding="0" border="0"><?php
+        for ($i = 1;$i <= $anzteams;$i++) { ?>
         <tr>
           <td align="right">
             <acronym title="<?php echo $text[57].' '.$teams[$i]?>"><?php

@@ -7,6 +7,8 @@ Dieser Patch erweitert den LMO (lmo_php8) um zwei Sportarten:
 
 **Voraussetzung:** [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0**. Die Dateien des Patches basieren auf diesem Stand. Sie enthalten auch die Anbindungen (Hooks) für die Addons Teamvergleich, ICS-Kalender und Vereinsplan, die im Kern enthalten sind.
 
+Die Dateien enthalten auch die Anpassungen des LMO für die responsive Ausgabe (Smartphone und Tablet). Die zugehörigen Styles liegen in `template/style.css` des LMO, dieser Patch ändert sie nicht.
+
 **PHP:** wie der LMO (PHP 8.2 oder neuer, Erweiterungen `mbstring`, `session`, `json`), der Patch braucht keine weiteren Erweiterungen.
 
 Der Patch besteht aus **ersetzten LMO-Dateien**. Er wird nach dem Entpacken über die vorhandenen Dateien des LMO kopiert.
