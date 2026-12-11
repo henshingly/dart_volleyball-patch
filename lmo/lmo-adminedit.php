@@ -432,12 +432,12 @@ if ($file != '') {
                   </th>
 <?php
     if ($goalfaktor > 0 && $goalfaktor != 1) { ?>
-                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 14; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {
+                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 13; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {
                       echo '(' . $text[553 + log10($goalfaktor)] . ')';
                   }?></th>
 <?php
     } else { ?>
-                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 14; ?>"><?php if ($ligaType == 'dart') {
+                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 13; ?>"><?php if ($ligaType == 'dart') {
                       echo $text['dart'][2] . '&nbsp;&nbsp;';
                   } ?>&nbsp;</th>
 <?php
