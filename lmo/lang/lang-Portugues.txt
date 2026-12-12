@@ -45,8 +45,8 @@
 044=Ver classificações depois da próxima jornada
 045=Ver classificações da próxima jornada
 046=Ao clicar aqui, será redireccionado para a página do clube (o site abrirá numa nova janela)
-047=Este script é baseado no Software "LigaManager '98 Free" von Frank Hollwitz. A <strong>Liga Manager Online</strong>, foi desenvolvida igualmente por Frank Hollwitz, tornando-se numa versão fortemente melhorada. Baseado na linguagem PHP, a LMO pode ser usado em diferentes plataformas e gerido por um simples webmaster. Com pequenos programas associados (add-on) o programa tornou-se cada vez mais versátil e poderoso. Desde a altura em que o autor Frank Hollwitz deixou de desenvolver a LMO, um grupo de entusiastas juntou-se com o objectivo de melhorar cada vez mais o software.
-048=Pode utilizar a LMO para diferentes tipos de desporto e competições. Além disso pode consultar a LMO através do telemóvel (se configurado), bem como muitas estatísticas. Assim, a LMO é o software ideal para publicar on-line resultados e estatísticas das competições que desejar.
+047=Este script baseia-se originalmente no software para Windows "LigaManager '98 Free" de Frank Hollwitz. O <strong>Liga Manager Online</strong> é uma versão muito desenvolvida deste programa. Está escrito em PHP e funciona em quase todos os servidores web, sendo operado comodamente no navegador. Com addons como o jogo de prognósticos, as estatísticas de jogadores, o newsticker, o viewer e as mini-tabelas pode ser alargado de forma flexível.
+048=Com o LMO geres <strong>ligas</strong> e <strong>taças</strong> de diferentes desportos e publicas classificações, calendários e resultados diretamente na web. A apresentação adapta-se a computador, tablet e smartphone.
 049=Este script funciona em vários browsers. O browser terá que suportar CSS, de modo a garantir a funcionalidade do script. Se o webmaster utilizar as notas, estas só funcionarão se o javascript estiver activo.
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Vazio
@@ -54,7 +54,7 @@
 053=Por favor seleccione um campeonato ou taça:
 054=<acronym title="Sistema de resultados">LMO</acronym>
 055=© 1997-2026 LMO-Group
-056=[ <a href="http://www.liga-manager-online.de/" target="_blank" title="Visite a nossa Homepage">Projecto-LMO</a> | <a href="https://www.liga-manager-online.org/forum/?viewforum&forum_id=1" target="_blank" title="Find some help for LMO and his Addons">Support Forum</a> |  <a href="https://www.liga-manager-online.org/forum/viewforum.php?f=10" target="_blank" title="Aqui você pode encontrar mais ligas para o seu LigaManager">Lista da liga</a> ]
+056=[ <a href="https://www.liga-manager-online.org/lmo/" target="_blank" title="Visite a nossa Homepage">Projecto-LMO</a> | <a href="https://www.liga-manager-online.org/forum/?viewforum&forum_id=1" target="_blank" title="Find some help for LMO and his Addons">Support Forum</a> |  <a href="https://www.liga-manager-online.org/forum/viewforum.php?f=10" target="_blank" title="Aqui você pode encontrar mais ligas para o seu LigaManager">Lista da liga</a> ]
 057=Estatísticas para
 058=Estatísticas para
 059=Não há 2ª equipa
@@ -614,17 +614,6 @@
 1004=Handebol
 1005=Futebol
 1006=Hóquei no gelo
-2000=Volleyball
-2001=Volleyball Version by vbfan
-2002=Visualização da tabela
-2003=curta
-2004=média
-2005=completa
-2020=Bolas
-2021=Bolas ganhas
-2022=Bolas perdidas
-2025=Quot.
-2030=Sets vencedores
 3000=Criar plano de jogo para o segundo tempo
 3001=A liga tem um número ímpar de dias de jogos. Nenhuma viagem de ida e volta foi identificada.
 3002=O plano de jogo do segundo tempo foi salvo com sucesso.
@@ -674,3 +663,31 @@
 5010=Dia de jogo
 5011=Acima
 5012=Abaixo
+5013=A pasta install ainda existe. Após uma atualização, inicie a instalação da atualização e depois exclua a pasta (ou defina chmod 000).
+5014=Iniciar a instalação da atualização
+5015=Altura dos ícones SVG (pixels)
+5016=Altura com que os gráficos SVG (ícones de equipas, ligas e jogadores) são apresentados. A largura resulta da proporção. Não se aplica a PNG, GIF e JPG.
+5017=Pequeno
+5018=Médio
+5019=Grande
+5020=Dark mode
+5021=Switches the output from the standard templates to the templates with dark mode (lmo-darkmode.tpl.php, lmo-darkmode-komplett.tpl.php). A template set in the embedding page (LMO_TEMPLATE) and league templates take precedence.
+5022=Enable dark mode
+5023=Applies as long as a visitor has not made a choice.
+5024=Automatic (system setting)
+5025=Light
+5026=Dark
+5027=Appearance
+5028=Default appearance
+5029=Show switch to visitors (header, behind "Info")
+2000=Volleyball
+2001=Volleyball Version by vbfan
+2002=Visualização da tabela
+2003=curta
+2004=média
+2005=completa
+2020=Bolas
+2021=Bolas ganhas
+2022=Bolas perdidas
+2025=Quot.
+2030=Sets vencedores

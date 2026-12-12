@@ -45,8 +45,8 @@
 044=naar de stand van de volgende speelronde
 045=naar de stand van deze speelronde
 046=Klik voor de website van deze vereniging (opent in een nieuw venster)
-047=Dit script is gebaseerd op mijn Windows-Sortware "LigaManager '98 Free". Omdat er voor Windows ontelbare competitieprogramma's zijn, wil ik met dit PHP-script nieuwe wegen inslaan.
-048=De LigaManager Online is volledig compatibel met LigaManager '98 Free, zowel qua functies en bediening. Een aantal minder belangrijke mogelijkheden zijn weggelaten (o.a. de optie voor beginwaarden). In plaats daarvan zijn enkele functies verbeterd (bijv. het direct vergelijken) en zijn nieuwe mogelijkheden toegevoegd (bijv. z.B. tendensen in de stand en de kalender). En er is nu eindelijk de mogelijkheid om KO-toernooien (bijv. PlayOffs, Beker) te beheren.
+047=Dit script is oorspronkelijk gebaseerd op de Windows-software "LigaManager '98 Free" van Frank Hollwitz. De <strong>Liga Manager Online</strong> is een sterk doorontwikkelde versie van dit programma. Hij is geschreven in PHP en draait op vrijwel elke webserver; het beheer gebeurt gemakkelijk in de browser. Met addons zoals het voorspellingsspel, spelersstatistieken, nieuwsticker, viewer en minitabellen is hij flexibel uit te breiden.
+048=Met de LMO beheer je <strong>competities</strong> en <strong>bekertoernooien</strong> van verschillende sporten en publiceer je standen, speelschema's en uitslagen direct op het web. De weergave past zich aan op desktop, tablet en smartphone.
 049=De berekeningen (stand/statistiek) zijn gebaseerd op speelronden. Daarom wordt er niet gekeken naar verschoven wedstrijden. Deze worden aan die speelronde toegeschreven, waaraan deze ingevoerd is.
 050=Dit script is browseronafhankelijk omdat het op de server uitgevoerd wordt. Uw browser moet wel CSS ondersteunen om een optimale opmaak te bewerkstelligen. Wanneer de Webmaster de ingebouwde nieuwsbanner gebruikt, wordt deze alleen bij een geactiveerd JavaScript getoond.<br>De Nederlandse vertaling is van de hand van <a href="http://www.dzt62.nl/" target="_blank" title="Homepage van de vertaler">DZT'62</a>.
 051=Dummy
@@ -54,7 +54,7 @@
 053=Kies hieronder een competitieoverzicht:
 054=<acronym title="Liga Manager Online">LMO</acronym>4
 055=© 1997-2026 LMO-Groep
-056=[ <a href="http://www.liga-manager-online.de/" target="_blank" title="Bezoek onze startpagina">Homepagina</a> | <a href="https://www.liga-manager-online.org/forum/" target="_blank" title="Hulp bij de LMO en zijn add-ons">Ondersteuningsforum</a> | <a href="https://www.liga-manager-online.org/forum/viewforum.php?f=10" target="_blank" title="Hier vindt u meer competities voor uw LeagueManager">Ligalijst</a> ]
+056=[ <a href="https://www.liga-manager-online.org/lmo/" target="_blank" title="Bezoek onze startpagina">Homepagina</a> | <a href="https://www.liga-manager-online.org/forum/" target="_blank" title="Hulp bij de LMO en zijn add-ons">Ondersteuningsforum</a> | <a href="https://www.liga-manager-online.org/forum/viewforum.php?f=10" target="_blank" title="Hier vindt u meer competities voor uw LeagueManager">Ligalijst</a> ]
 057=De statistieken 1 van
 058=De statistieken 2 van
 059=Geen 2de team
@@ -614,17 +614,6 @@
 1004=Handbal
 1005=Voetbal
 1006=IJshockey
-2000=Volleyball
-2001=Volleyball Version by vbfan
-2002=Tabelweergave
-2003=kort
-2004=gemiddeld
-2005=volledig
-2020=Ballen
-2021=Ballen gewonnen
-2022=Ballen verloren
-2025=Quot.
-2030=Winnende sets
 3000=Maak een spelplan voor de tweede helft
 3001=De competitie heeft een oneven aantal wedstrijddagen. Er kon geen heen- en terugreis worden vastgesteld.
 3002=Het spelplan voor de tweede helft is succesvol opgeslagen.
@@ -674,3 +663,31 @@
 5010=Spel dag
 5011=Boven
 5012=Onderstaand
+5013=De map install bestaat nog. Start na een update de update-installatie en verwijder daarna de map (of zet chmod 000).
+5014=Update-installatie starten
+5015=Hoogte SVG-iconen (pixels)
+5016=Hoogte waarmee SVG-afbeeldingen (team-, competitie- en spelericonen) worden getoond. De breedte volgt uit de beeldverhouding. Geldt niet voor PNG, GIF en JPG.
+5017=Klein
+5018=Middel
+5019=Groot
+5020=Dark mode
+5021=Switches the output from the standard templates to the templates with dark mode (lmo-darkmode.tpl.php, lmo-darkmode-komplett.tpl.php). A template set in the embedding page (LMO_TEMPLATE) and league templates take precedence.
+5022=Enable dark mode
+5023=Applies as long as a visitor has not made a choice.
+5024=Automatic (system setting)
+5025=Light
+5026=Dark
+5027=Appearance
+5028=Default appearance
+5029=Show switch to visitors (header, behind "Info")
+2000=Volleyball
+2001=Volleyball Version by vbfan
+2002=Tabelweergave
+2003=kort
+2004=gemiddeld
+2005=volledig
+2020=Ballen
+2021=Ballen gewonnen
+2022=Ballen verloren
+2025=Quot.
+2030=Winnende sets
