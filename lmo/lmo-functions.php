@@ -59,7 +59,6 @@ function check_hilfsadmin($datei)
     return $hilfsadmin_berechtigung;
 }
 
-
 function applyFactor($value, $factor)
 {
     if (is_numeric($value) && $value != 0 && is_numeric($factor) && $factor != 0) {
@@ -120,7 +119,6 @@ function filterZero($a)
     return (!empty($a));
 }
 
-
 /**
  * Returns HTML imgage code for a small team icon
  *
@@ -131,16 +129,7 @@ function filterZero($a)
 // Umstellung Classlib kann später mal weg
 function getSmallImage($team, $alternative_text = '')
 {
-    $team = str_replace('/', '', $team);
-    if (!file_exists(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif')) {
-        $team = preg_replace('/[^a-zA-Z0-9]/', '', $team);
-    }
-    if (!file_exists(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif')) {
-        return $alternative_text;
-    } else {
-        $imgdata = getimagesize(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif');
-        return ('<img border="0" src="' . URL_TO_IMGDIR . '/teams/small/' . rawurlencode($team) . '.gif" {$imgdata[3]} alt=""> ');
-    }
+    return HTML_icon($team, 'teams', 'small', '', $alternative_text);
 }
 
 /**
@@ -240,7 +229,7 @@ function getLangSelector()
     closedir($handle);
     if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
         $output_sprachauswahl .= ' >> <a href="' . URL_TO_LMO . '/lang/lmo-admintranslate.php" class="lmo-lang-edit" title="' . htmlspecialchars($GLOBALS['text'][573]) . '">';
-        $output_sprachauswahl .= '<img src="'.URL_TO_IMGDIR.'/pencil.svg" height="20" alt="Edit">';
+        $output_sprachauswahl .= '<img src="' . URL_TO_IMGDIR . '/pencil.svg" height="20" alt="Edit">';
         $output_sprachauswahl .= '</a>';
     }
     return $output_sprachauswahl;
@@ -291,7 +280,7 @@ function getLangSelectorSide()
         $output .= ' >> <a href="' . URL_TO_LMO . '/lang/translate.php"
             class="lmo-lang-edit"
             title="' . htmlspecialchars($GLOBALS['text'][573]) . '">';
-        $output .= '<img src="'.URL_TO_IMGDIR.'/pencil.svg" height="20" alt="Edit">';
+        $output .= '<img src="' . URL_TO_IMGDIR . '/pencil.svg" height="20" alt="Edit">';
         $output .= '</a>';
     }
     $output .= '</div></div>';
@@ -392,7 +381,6 @@ function redirect($location)
     header('Location: ' . $location);
 }
 
-
 // Check URL for existence using PHP
 // Declare function
 function url_check($url)
@@ -402,7 +390,7 @@ function url_check($url)
 };
 
 $string_json = file_get_contents(PATH_TO_LMO . '/composer.json', false);
-$json_a = json_decode($string_json, true, 4);
+$json_a = json_decode($string_json, true, 8);
 $lmo_version = $json_a['version'];
 $lmo_license = $json_a['license'];
 $lmo_version_search = ['<', '>', '='];
@@ -416,7 +404,7 @@ if (!empty($json_a['extra']['check'])) {
     $lmo_update_ctx = stream_context_create(['http' => ['timeout' => 3, 'ignore_errors' => false]]);
     $LMO_UPDATE = @file_get_contents($json_a['extra']['check'], false, $lmo_update_ctx);
     if ($LMO_UPDATE !== false) {
-        $json_update = json_decode($LMO_UPDATE, true, 4);
+        $json_update = json_decode($LMO_UPDATE, true, 8);
     }
 }
 if (is_array($json_update) && isset($json_update['stable']['current'])) {
@@ -477,8 +465,8 @@ function lmo_sanitize_and_log($data, $source = 'unknown', $isStrict = true)
 }
 
 // First, rebuild the GET/POST command individually, then rebuild the entire REQUEST.
-$_GET     = lmo_sanitize_and_log($_GET, '$_GET', true);
-$_POST    = lmo_sanitize_and_log($_POST, '$_POST', (isset($_SESSION['lmouserok']) ? false : true));
+$_GET = lmo_sanitize_and_log($_GET, '$_GET', true);
+$_POST = lmo_sanitize_and_log($_POST, '$_POST', (isset($_SESSION['lmouserok']) ? false : true));
 
 // Manually construct $_REQUEST from the already clean values
 $_REQUEST = array_merge($_GET, $_POST, $_COOKIE);
