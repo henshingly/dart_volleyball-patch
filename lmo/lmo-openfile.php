@@ -20,6 +20,7 @@
 $titel = '';
 $ergebnis = $mittore = $ligastats1 = $kreuz = $plan = $kurve = 1;
 $datc = $nticker = $lmtype = 0;
+$spez = $direkt = 0;   // Optionen, die in älteren Ligadateien fehlen können
 $ligaType = '';
 $vbWinSets = 3;
 if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsadmin($file)) {
@@ -708,8 +709,12 @@ if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsa
                 }
             }
         } else {
+            // Ligadatei leer oder nicht lesbar (z.B. gerade beim Speichern/Hochladen): $file zurücksetzen wie unten
             echo getMessage($text[224], true);
+            $file = '';
         }
+    } else {
+        $file = '';
     }
 } else {
     // Datei existiert nicht, ist kein gueltiges Ligaformat oder keine
