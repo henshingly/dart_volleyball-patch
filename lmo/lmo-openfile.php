@@ -409,6 +409,14 @@ if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsa
                 $spez = 1;
                 $hands = 0;
             }
+            // Spieltag aus der URL absichern (z.B. durch Bots: st=404970874): immer eine Zahl, nicht größer als die Zahl der Spieltage.
+            // Negative Werte (-1/-2) und 0 werden vom Admin-Bereich und vom Tipp-Addon verwendet.
+            $st = (int)$st;
+            if ($st > $anzst) {
+                $st = (int)$anzst;
+            } elseif ($st < -2) {
+                $st = 1;
+            }
             $teams = array_pad($array, $anzteams + 2, '');
             $teamm = array_pad($array, $anzteams + 2, '');
             $teamk = array_pad($array, $anzteams + 2, '');
@@ -470,19 +478,21 @@ if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsa
                 $mtipp = array_pad($array, 7, '');
                 $mnote = array_pad($array, 7, '');
                 $mterm = array_pad($array, 7, '');
+                // K.-o.-Ligen: bis zu 128 Teams (7 Runden), die Schleifen in lmo-showkoprogram.php laufen bis $anzteams / 2 (Index 64) -> 65 Einträge je Runde
+                $kosize = 65;
                 for ($i = 0;$i < 7;$i++) {
-                    $teama[$i] = array_pad(['0'], 64, '0');
-                    $teamb[$i] = array_pad(['0'], 64, '0');
-                    $goala[$i] = array_pad($array, 64, '');
-                    $goalb[$i] = array_pad($array, 64, '');
-                    $satza[$i] = array_pad($array, 64, '');
-                    $satzb[$i] = array_pad($array, 64, '');
-                    $mspez[$i] = array_pad($array, 64, '');
-                    $mnote[$i] = array_pad($array, 64, '');
-                    $mberi[$i] = array_pad($array, 64, '');
-                    $mtipp[$i] = array_pad($array, 64, '');
-                    $mterm[$i] = array_pad($array, 64, '');
-                    for ($j = 0;$j < 64;$j++) {
+                    $teama[$i] = array_pad(['0'], $kosize, '0');
+                    $teamb[$i] = array_pad(['0'], $kosize, '0');
+                    $goala[$i] = array_pad($array, $kosize, '');
+                    $goalb[$i] = array_pad($array, $kosize, '');
+                    $satza[$i] = array_pad($array, $kosize, '');
+                    $satzb[$i] = array_pad($array, $kosize, '');
+                    $mspez[$i] = array_pad($array, $kosize, '');
+                    $mnote[$i] = array_pad($array, $kosize, '');
+                    $mberi[$i] = array_pad($array, $kosize, '');
+                    $mtipp[$i] = array_pad($array, $kosize, '');
+                    $mterm[$i] = array_pad($array, $kosize, '');
+                    for ($j = 0;$j < $kosize;$j++) {
                         $goala[$i][$j] = array_pad(['_'], 7, '_');
                         $goalb[$i][$j] = array_pad(['_'], 7, '_');
                         $satza[$i][$j] = array_pad(['_'], 7, '_');

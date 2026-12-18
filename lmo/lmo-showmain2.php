@@ -27,12 +27,14 @@ if ($file != '') {
     // ausgewertet wurde, muss hier erneut geprueft werden, sonst liefe der
     // Code unten mit undefinierten Variablen ($anzst, $st, ...) weiter.
     if ($file != '') {
-        if (empty($_GET['endtab'])) {
+        // Tabelle bis Spieltag: nur Zahlen von 1 bis zur Spieltagzahl sind gültig (sonst wie ohne Angabe, schützt vor Bots mit endtab=99999)
+        $endtab_get = isset($_GET['endtab']) ? (int)$_GET['endtab'] : 0;
+        if ($endtab_get < 1 || $endtab_get > $anzst) {
             $endtab = $anzst;
             $ste = $st;
             $tabdat = '';
         } else {
-            $endtab = $_GET['endtab'];
+            $endtab = $endtab_get;
             $tabdat = $endtab . '. ' . $text[2];
             $ste = $endtab;
         }
