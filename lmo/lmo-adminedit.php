@@ -374,6 +374,11 @@ if ($file != '') {
     if ($spez == 1) {
         $breite = $breite + 1 + (-1) * (0 - $lmtype);
     }
+    // KO-Turnier ohne Spielende-Auswahl (z.B. Dart): Gesamtbreite bleibt, die Kopfzeile ist aber 2 Spalten schmaler
+    $kopfkorrektur = ($lmtype != 0 && $spez != 1) ? 1 : 0;
+    if ($kopfkorrektur == 1) {
+        $breite = $breite + 1 + $lmtype;
+    }
 
     include(PATH_TO_LMO . '/lmo-adminsubnavi.php'); ?>
       <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
@@ -408,7 +413,7 @@ if ($file != '') {
               <input type="hidden" name="st" value="<?php echo $st; ?>">
               <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <th class="nobr" style="text-align:left" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 10; ?>">
+                  <th class="nobr" style="text-align:left" colspan="<?php echo ($ligaType == 'dart' ? $breite - 12 : $breite - 10) - $kopfkorrektur; ?>">
 <?php
         echo '                    ' . $st .  '. ' . $text[2];
     if ($datum1[$st - 1] != '') {
@@ -432,12 +437,12 @@ if ($file != '') {
                   </th>
 <?php
     if ($goalfaktor > 0 && $goalfaktor != 1) { ?>
-                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 13; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {
+                  <th style="text-align:center" class="nobr" colspan="<?php echo ($ligaType == 'dart' ? $breite - 12 : $breite - 13) - $kopfkorrektur; ?>"><?php if ($goalfaktor > 0 && $goalfaktor != 1) {
                       echo '(' . $text[553 + log10($goalfaktor)] . ')';
                   }?></th>
 <?php
     } else { ?>
-                  <th style="text-align:center" class="nobr" colspan="<?php echo $ligaType == 'dart' ? $breite - 12 : $breite - 13; ?>"><?php if ($ligaType == 'dart') {
+                  <th style="text-align:center" class="nobr" colspan="<?php echo ($ligaType == 'dart' ? $breite - 12 : $breite - 13) - $kopfkorrektur; ?>"><?php if ($ligaType == 'dart') {
                       echo $text['dart'][2] . '&nbsp;&nbsp;';
                   } ?>&nbsp;</th>
 <?php
