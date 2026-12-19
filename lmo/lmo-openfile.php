@@ -406,7 +406,8 @@ if (!empty($file) && file_exists(PATH_TO_LMO.'/'.$dirliga.$file) && check_hilfsa
                 }
                 $anzsp = floor($anzteams / 2);
                 $anzst = strlen(decbin($anzteams - 1));
-                $spez = 1;
+                // Dart kennt kein Unentschieden: keine Auswahl (n.V./i.E.) bei KO-Turnieren
+                $spez = ($ligaType == 'dart') ? 0 : 1;
                 $hands = 0;
             }
             // Spieltag aus der URL absichern (z.B. durch Bots: st=404970874): immer eine Zahl, nicht größer als die Zahl der Spieltage.

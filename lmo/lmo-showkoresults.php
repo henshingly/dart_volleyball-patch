@@ -503,9 +503,13 @@ if ($file != '') {
                         }
                     }
                 }
-                ?>
+                if ($spez == 1) {
+                    ?>
           <td class="nobr" width="2">&nbsp;</td>
           <td class="nobr"><?php echo $mspez[$st - 1][$i][$n]; ?></td>
+<?php
+                }
+                ?>
           <td class="nobr" width="2">&nbsp;</td>
           <td class="nobr"><?php
 

@@ -233,7 +233,7 @@ if ($file != '') {
                             $goalb[$st - 1][$i][$n] = '0';
                         }
                     }
-                    $mspez[$st - 1][$i][$n] = $_POST['xmspez' . $i . $n];
+                    $mspez[$st - 1][$i][$n] = isset($_POST['xmspez' . $i . $n]) ? $_POST['xmspez' . $i . $n] : '&nbsp;';
                     if ($ligaType == 'dart') {
                         $satza[$st - 1][$i][$n] = isset($_POST['xsatza' . $i . $n]) ? trim($_POST['xsatza' . $i . $n]) : '';
                         if ($satza[$st - 1][$i][$n] == '' || $satza[$st - 1][$i][$n] == '_') {
@@ -1006,7 +1006,8 @@ if ($file != '') {
                   <td class="lmoBackMarkierung" align="right"><input title="<?php echo $text['dart'][22]; ?>" class="lmo-formular-input" type="text" name="xsatzb<?php echo $i . $n; ?>" size="1" maxlength="4" tabindex="<?php echo $i . $n; ?>14" value="<?php echo $satzb[$st - 1][$i][$n]; ?>" onChange="lmotorgte('b','<?php echo $i . $n; ?>')" onKeyDown="lmotorclk('b','<?php echo $i . $n; ?>',event.keyCode)"></td>
 <?php
                 }
-                ?>
+                if ($spez == 1) {
+                    ?>
                   <td class="lmoBackMarkierung" width="2">&nbsp;</td>
                   <td class="lmoBackMarkierung">
                     <select class="lmo-formular-input" name="xmspez<?php echo $i . $n; ?>" onChange="dolmoedit()" title="<?php echo $text[111]; ?>" tabindex="<?php echo $i . $n; ?>09">
@@ -1033,6 +1034,8 @@ if ($file != '') {
                 }?>
                     </select>
                   </td>
+<?php
+                }?>
                   <td width="2">&nbsp;</td>
                   <td><input class="lmo-formular-input" type="text" name="xmnote<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>10" size="16" value="<?php echo htmlentities($mnote[$st - 1][$i][$n]); ?>" onChange="dolmoedit()"></td>
                   <td><input class="lmo-formular-input" type="text" name="xmberi<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>11" size="16" value="<?php echo htmlentities($mberi[$st - 1][$i][$n]); ?>" onChange="dolmoedit()"></td>
